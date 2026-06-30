@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나이스 학기말 원스톱 메이트 | 진안초등학교</title>
+<meta name="description" content="초등학교 담임교사를 위한 1학기말 나이스 교무업무 처리 가이드. 업무 로드맵, 생기부 문구 조합기, 자가 점검표를 한 곳에서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════ */
+:root {
+  --blue:       #2563eb;
+  --blue-dark:  #1d4ed8;
+  --blue-soft:  #eff6ff;
+  --blue-mid:   #dbeafe;
+  --teal:       #0891b2;
+  --violet:     #7c3aed;
+  --green:      #16a34a;
+  --green-soft: #f0fdf4;
+  --amber:      #d97706;
+  --amber-soft: #fffbeb;
+  --red:        #dc2626;
+  --red-soft:   #fef2f2;
+
+  --bg:         #f1f5f9;
+  --surface:    #ffffff;
+  --surface2:   #f8fafc;
+  --border:     #e2e8f0;
+  --border2:    #cbd5e1;
+
+  --text-hi:    #0f172a;
+  --text-md:    #334155;
+  --text-lo:    #64748b;
+  --text-dim:   #94a3b8;
+
+  --r-xl:  20px;
+  --r-lg:  14px;
+  --r-md:  10px;
+  --r-sm:   6px;
+
+  --sh-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --sh-md:  0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04);
+  --sh-lg:  0 10px 40px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.05);
+  --sh-blu: 0 8px 28px rgba(37,99,235,.18);
+
+  --header-h: 64px;
+  --nav-h: 52px;
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-hi);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+button { cursor: pointer; font-family: inherit; }
+textarea, input { font-family: inherit; }
+
+/* ════════════════════════════════════════
+   LAYOUT UTILITIES
+════════════════════════════════════════ */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+
+/* ════════════════════════════════════════
+   HEADER
+════════════════════════════════════════ */
+.header {
+  height: var(--header-h);
+  background: linear-gradient(105deg, #1e3a8a 0%, #2563eb 45%, #0891b2 100%);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(37,99,235,.35);
+}
+.header .wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-icon {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  backdrop-filter: blur(6px);
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.3px;
+}
+.brand-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,.72);
+  font-weight: 400;
+  margin-top: 1px;
+}
+.header-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════════════
+   TAB NAV
+════════════════════════════════════════ */
+.tab-nav {
+  height: var(--nav-h);
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--border);
+  position: sticky;
+  top: var(--header-h);
+  z-index: 190;
+  box-shadow: var(--sh-sm);
+}
+.tab-nav .wrap {
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 2px;
+}
+.tab-nav .wrap::-webkit-scrollbar { display: none; }
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 20px;
+  border: none;
+  background: none;
+  color: var(--text-lo);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  transition: color .18s, border-color .18s, background .18s;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  letter-spacing: -.1px;
+}
+.tab-btn .tab-icon { font-size: 16px; }
+.tab-btn:hover { color: var(--blue); background: var(--blue-soft); }
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  font-weight: 700;
+}
+
+/* ════════════════════════════════════════
+   PAGE
+════════════════════════════════════════ */
+.page { padding: 28px 0 80px; }
+.panel { display: none; }
+.panel.active {
+  display: block;
+  animation: fadeUp .25s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-head { margin-bottom: 24px; }
+.page-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-hi);
+  letter-spacing: -.4px;
+  margin-bottom: 4px;
+}
+.page-desc { font-size: 13.5px; color: var(--text-lo); }
+
+/* ════════════════════════════════════════
+   CARD
+════════════════════════════════════════ */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-md);
+  overflow: hidden;
+}
+.card-pad { padding: 22px 24px; }
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-hi);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ════════════════════════════════════════
+   BADGE
+════════════════════════════════════════ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: .2px;
+}
+.badge-blue   { background: var(--blue-mid);  color: var(--blue-dark); }
+.badge-amber  { background: #fef3c7;           color: #92400e; }
+.badge-green  { background: #dcfce7;           color: #15803d; }
+.badge-gray   { background: #f1f5f9;           color: var(--text-lo); }
+.badge-red    { background: var(--red-soft);   color: var(--red); }
+
+/* ════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--r-md);
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: all .18s;
+  white-space: nowrap;
+  letter-spacing: -.1px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: #fff;
+  box-shadow: var(--sh-blu);
+}
+.btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: var(--surface2);
+  color: var(--text-md);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+
+.btn-success { background: linear-gradient(135deg, #16a34a, #059669); color: #fff; }
+.btn-success:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.btn-danger-ghost { background: var(--surface2); color: var(--red); border: 1.5px solid #fecaca; }
+.btn-danger-ghost:hover { background: var(--red-soft); border-color: var(--red); }
+
+.btn-sm { padding: 6px 14px; font-size: 12.5px; }
+
+/* ════════════════════════════════════════
+   TIMELINE (TAB 1)
+════════════════════════════════════════ */
+.timeline { display: flex; flex-direction: column; }
+
+.tl-item { display: flex; gap: 16px; position: relative; }
+.tl-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 46px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue-mid), transparent);
+  z-index: 0;
+}
+
+.tl-left { display: flex; flex-direction: column; align-items: center; width: 46px; flex-shrink: 0; padding-top: 4px; }
+.tl-dot {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sh-blu);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.tl-dot:hover { transform: scale(1.1); }
+.tl-dot.done {
+  background: linear-gradient(135deg, var(--green), #059669);
+  box-shadow: 0 6px 20px rgba(22,163,74,.28);
+}
+.tl-dot .done-icon { display: none; }
+.tl-dot.done .done-icon { display: block; }
+.tl-dot.done .step-num { display: none; }
+
+.tl-right { flex: 1; margin-bottom: 16px; }
+
+.tl-card { background: var(--surface); border-radius: var(--r-xl); border: 1.5px solid var(--border); box-shadow: var(--sh-sm); overflow: hidden; transition: box-shadow .2s; }
+.tl-card:hover { box-shadow: var(--sh-md); }
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  background: var(--surface);
+  border-bottom: 1.5px solid transparent;
+  transition: background .15s, border-color .15s;
+  user-select: none;
+}
+.tl-head:hover { background: var(--blue-soft); }
+.tl-card.open .tl-head { border-bottom-color: var(--border); background: var(--blue-soft); }
+
+.tl-head-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.tl-head-title { font-size: 14.5px; font-weight: 700; color: var(--text-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-head-badges { display: flex; gap: 5px; flex-shrink: 0; }
+.tl-chevron { color: var(--text-dim); font-size: 14px; transition: transform .22s; flex-shrink: 0; }
+.tl-card.open .tl-chevron { transform: rotate(180deg); }
+
+.tl-body { display: none; padding: 18px; }
+.tl-card.open .tl-body { display: block; animation: fadeDown .2s ease; }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.tl-intro { font-size: 13px; color: var(--text-lo); margin-bottom: 14px; line-height: 1.65; }
+
+/* checklist rows inside timeline */
+.tl-checks { display: flex; flex-direction: column; gap: 0; }
+.tl-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tl-check-row:last-child { border-bottom: none; }
+.tl-check-row input[type=checkbox] {
+  width: 17px; height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.tl-check-row label { font-size: 13.5px; color: var(--text-md); cursor: pointer; line-height: 1.5; }
+
+/* neis path */
+.neis-path {
+  margin: 14px 0;
+  background: var(--surface2);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--text-lo);
+  line-height: 1.7;
+}
+.neis-path .np-label { font-weight: 700; color: var(--blue); margin-right: 4px; }
+
+/* tip */
+.tip {
+  background: var(--amber-soft);
+  border: 1px solid #fde68a;
+  border-radius: var(--r-md);
+  padding: 11px 14px;
+  font-size: 13px;
+  color: #78350f;
+  line-height: 1.65;
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tip-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+.tl-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; gap: 8px; }
+.tl-stamp { font-size: 11.5px; color: var(--green); font-weight: 600; display: none; }
+.tl-stamp.show { display: flex; align-items: center; gap: 4px; }
+
+/* ════════════════════════════════════════
+   COMPOSER (TAB 2)
+════════════════════════════════════════ */
+.composer-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media(max-width:760px) { .composer-layout { grid-template-columns: 1fr; } }
+.composer-full { grid-column: 1 / -1; }
+
+.info-banner {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-mid);
+  border-radius: var(--r-lg);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #1e40af;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+.info-banner strong { font-weight: 700; }
+
+/* upload */
+.upload-zone {
+  border: 2px dashed var(--blue-mid);
+  border-radius: var(--r-lg);
+  background: var(--blue-soft);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: all .2s;
+}
+.upload-zone:hover, .upload-zone.over { border-color: var(--blue); background: #dbeafe; transform: scale(1.01); }
+.upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upload-zone .uz-icon { font-size: 36px; margin-bottom: 8px; }
+.upload-zone .uz-title { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+.upload-zone .uz-sub { font-size: 12.5px; color: var(--text-lo); }
+.type-tags { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.type-tag { font-size: 10.5px; font-weight: 700; border: 1px solid var(--blue); color: var(--blue); border-radius: var(--r-sm); padding: 2px 8px; background: #fff; }
+
+.file-success {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-soft);
+  border: 1px solid #86efac;
+  border-radius: var(--r-md);
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 10px;
+}
+.file-success.show { display: flex; }
+
+.file-preview-box {
+  display: none;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px;
+  font-size: 12.5px;
+  color: var(--text-md);
+  line-height: 1.7;
+  margin-top: 10px;
+  max-height: 180px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+.file-preview-box.show { display: block; }
+.file-preview-box::-webkit-scrollbar { width: 4px; }
+.file-preview-box::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.upload-note { font-size: 11.5px; color: var(--text-dim); margin-top: 8px; line-height: 1.6; }
+
+/* category tabs */
+.cat-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+.cat-tab {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border2);
+  background: #fff;
+  color: var(--text-lo);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all .15s;
+}
+.cat-tab:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.cat-tab.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+/* phrase list */
+.phrase-list { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+.phrase-list::-webkit-scrollbar { width: 4px; }
+.phrase-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.phrase-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: all .15s;
+}
+.phrase-item:hover { border-color: var(--blue); background: var(--blue-soft); transform: translateX(2px); }
+.phrase-text { flex: 1; font-size: 13px; color: var(--text-md); line-height: 1.55; }
+.phrase-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.phrase-add { font-size: 18px; font-weight: 800; color: var(--blue); line-height: 1; }
+.lvl-high { background: #dbeafe; color: #1d4ed8; }
+.lvl-mid  { background: #fef9c3; color: #854d0e; }
+.lvl-low  { background: #f3e8ff; color: #6b21a8; }
+
+/* output area */
+.output-wrap textarea {
+  width: 100%;
+  min-height: 150px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+  color: var(--text-hi);
+  transition: border-color .18s;
+  background: var(--surface);
+}
+.output-wrap textarea:focus { border-color: var(--blue); }
+.byte-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.byte-val { font-size: 12px; font-weight: 700; color: var(--text-lo); }
+.byte-val.warn { color: var(--amber); }
+.byte-val.over { color: var(--red); }
+.btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ════════════════════════════════════════
+   CHECKLIST (TAB 3)
+════════════════════════════════════════ */
+/* progress hero */
+.prog-hero {
+  background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 50%, #0891b2 100%);
+  border-radius: var(--r-xl);
+  padding: 22px 28px;
+  color: #fff;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  box-shadow: var(--sh-blu);
+}
+.prog-ring {
+  width: 82px; height: 82px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  border: 3px solid rgba(255,255,255,.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.prog-pct { font-size: 22px; font-weight: 800; line-height: 1; }
+.prog-lbl { font-size: 10.5px; opacity: .78; margin-top: 2px; }
+.prog-info { flex: 1; }
+.prog-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.3px; }
+.prog-track { background: rgba(255,255,255,.18); border-radius: 6px; height: 7px; max-width: 380px; overflow: hidden; margin-bottom: 6px; }
+.prog-fill { height: 100%; background: #fff; border-radius: 6px; transition: width .4s ease; }
+.prog-count { font-size: 13px; opacity: .82; }
+
+.cl-toolbar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 16px; flex-wrap: wrap; }
+
+/* group */
+.cl-group { background: var(--surface); border-radius: var(--r-xl); border: 1.5px solid var(--border); box-shadow: var(--sh-sm); margin-bottom: 12px; overflow: hidden; }
+
+.cl-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s;
+}
+.cl-group-head:hover { background: var(--surface2); }
+.cl-group-head.open { border-bottom: 1.5px solid var(--border); }
+
+.cl-g-icon { font-size: 20px; flex-shrink: 0; }
+.cl-g-title { font-size: 14.5px; font-weight: 700; flex: 1; color: var(--text-hi); }
+.cl-g-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blue-mid);
+  color: var(--blue-dark);
+  flex-shrink: 0;
+}
+.cl-g-badge.done-all { background: #dcfce7; color: #15803d; }
+.cl-g-arrow { color: var(--text-dim); font-size: 13px; transition: transform .2s; flex-shrink: 0; }
+.cl-group-head.open .cl-g-arrow { transform: rotate(180deg); }
+
+.cl-items { display: none; }
+.cl-items.open { display: block; }
+
+.cl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  transition: background .13s;
+  cursor: pointer;
+}
+.cl-item:last-child { border-bottom: none; }
+.cl-item:hover { background: var(--surface2); }
+.cl-item.done { background: var(--green-soft); }
+.cl-item.done:hover { background: #dcfce7; }
+
+.cl-item input[type=checkbox] {
+  width: 18px; height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.cl-item-body { flex: 1; min-width: 0; }
+.cl-item-title { font-size: 13.5px; font-weight: 600; color: var(--text-hi); line-height: 1.45; }
+.cl-item.done .cl-item-title { color: var(--green); text-decoration: line-through; text-decoration-color: #86efac; }
+.cl-item-desc { font-size: 12px; color: var(--text-lo); margin-top: 3px; line-height: 1.5; }
+.cl-item-stamp { font-size: 11px; color: var(--green); font-weight: 600; margin-top: 4px; display: none; align-items: center; gap: 3px; }
+.cl-item-stamp.show { display: flex; }
+
+.cl-pri { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--r-sm); flex-shrink: 0; white-space: nowrap; }
+.pri-hi { background: var(--red-soft); color: var(--red); }
+.pri-md { background: #fef3c7;         color: #92400e; }
+.pri-lo { background: var(--surface2); color: var(--text-lo); }
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--text-hi);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  transition: opacity .25s, transform .25s;
+  letter-spacing: -.1px;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:600px) {
+  .wrap { padding: 0 14px; }
+  .page { padding: 18px 0 60px; }
+  .brand-name { font-size: 14px; }
+  .tab-btn { padding: 0 14px; font-size: 13px; }
+  .tl-dot { width: 38px; height: 38px; font-size: 15px; }
+  .tl-item:not(:last-child)::before { left: 18px; }
+  .tl-left { width: 38px; }
+  .prog-hero { padding: 18px; gap: 14px; }
+  .prog-ring { width: 68px; height: 68px; }
+  .prog-title { font-size: 16px; }
+}
+
+/* ════════════════════════════════════════
+   CUSTOM FOR TERM-END REPORT CARD (STEP 6)
+   ════════════════════════════════════════ */
+.download-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 6px 0;
+}
+@media(max-width: 600px) {
+  .download-container { grid-template-columns: 1fr; }
+}
+.download-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  color: var(--text-md);
+  transition: all .2s ease;
+}
+.download-card:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--sh-sm);
+}
+.dl-card-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.dl-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dl-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-hi);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dl-card-sub {
+  font-size: 11px;
+  color: var(--text-lo);
+  margin-top: 1px;
+}
+.dl-card-btn {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Schedule Table */
+.schedule-box {
+  margin-top: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+.schedule-title {
+  background: var(--surface2);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-hi);
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.schedule-table th, .schedule-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.schedule-table tr:last-child td {
+  border-bottom: none;
+}
+.schedule-table th {
+  background: var(--surface2);
+  font-weight: 700;
+  color: var(--text-lo);
+  width: 25%;
+}
+.schedule-table td strong {
+  color: var(--text-hi);
+}
+.schedule-date {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     HEADER
+══════════════════════════════ -->
+<header class="header">
+  <div class="wrap">
+    <div class="header-brand">
+      <div class="brand-icon">📋</div>
+      <div>
+        <div class="brand-name">나이스 학기말 원스톱 메이트</div>
+        <div class="brand-sub">진안초등학교 · 2026학년도 1학기말 교무업무 가이드</div>
+      </div>
+    </div>
+    <div class="header-pill">📅 2026 · 1학기</div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════
+     TAB NAV
+══════════════════════════════ -->
+<nav class="tab-nav">
+  <div class="wrap">
+    <button class="tab-btn active" id="tab-roadmap" onclick="switchTab('roadmap')">
+      <span class="tab-icon">🗺️</span> 학기말 업무 로드맵
+    </button>
+    <button class="tab-btn" id="tab-composer" onclick="switchTab('composer')">
+      <span class="tab-icon">✏️</span> 생기부 문구 조합기
+    </button>
+    <button class="tab-btn" id="tab-checklist" onclick="switchTab('checklist')">
+      <span class="tab-icon">✅</span> 자가 점검표
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     PAGE CONTENT
+══════════════════════════════ -->
+<div class="page">
+  <div class="wrap">
+
+    <!-- ─────────── TAB 1: 로드맵 ─────────── -->
+    <section class="panel active" id="panel-roadmap">
+      <div class="page-head">
+        <div class="page-title">🗺️ 학기말 업무 단계별 로드맵</div>
+        <div class="page-desc">단계를 클릭하면 세부 안내가 펼쳐집니다. 각 단계 완료 후 버튼을 눌러 진행 상황을 저장하세요.</div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- STEP 1 -->
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-dot" id="dot-1" onclick="toggleStep(1)">
+              <span class="step-num">1</span>
+              <span class="done-icon">✓</span>
+            </div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-card" id="card-1">
+              <div class="tl-head" onclick="toggleStep(1)">
+                <div class="tl-head-left">
+                  <div class="tl-head-title">📌 출결 정리 및 마감</div>
+                  <div class="tl-head-badges">
+                    <span class="badge badge-amber">⚠ 최우선</span>
+                  </div>
+                </div>
+                <svg class="tl-chevron" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 10.94L2.47 5.41l.94-.94L8 9.06l4.59-4.59.94.94z"/></svg>
+              </div>
+              <div class="tl-body">
+                <p class="tl-intro">출결 처리는 교과 성적보다 먼저 마감해야 합니다. 이 단계를 완료해야 다음 단계로 진행할 수 있습니다.</p>
+                <div class="tl-checks">
+                  <div class="tl-check-row"><input type="checkbox" id="r1c1" onchange="saveCheck(this)"><label for="r1c1">수업일수 대비 출결 일수 오류 없는지 최종 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r1c2" onchange="saveCheck(this)"><label for="r1c2">결석·지각·조퇴·결과 각각 질병 / 무단 / 기타 구분 정확히 입력</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r1c3" onchange="saveCheck(this)"><label for="r1c3">3일 이상 연속 결석 학생 특기사항란 입력 여부 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r1c4" onchange="saveCheck(this)"><label for="r1c4">현장학습·체험학습 승인 공문 기반 출결 처리 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r1c5" onchange="saveCheck(this)"><label for="r1c5">인정결석(재해·질병 등) 관련 서류 구비 및 처리 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r1c6" onchange="saveCheck(this)"><label for="r1c6">교무부장 검토 및 출결 마감 승인 요청</label></div>
+                </div>
+                <div class="neis-path">
+                  <span class="np-label">📂 나이스 경로</span>학교생활기록부 → 출결상황 → 출결입력 및 집계<br>
+                  <span class="np-label">🔒 마감 경로</span>학교생활기록부 → 출결마감 → 담임 마감처리
+                </div>
+                <div class="tip">
+                  <span class="tip-icon">💡</span>
+                  출결을 마감한 후에는 수정이 불가합니다. 반드시 <strong>학생 수 × 출결일수</strong>를 재검산하고 마감하세요. 마감 후 수정이 필요하면 교무 담당에게 요청해야 합니다.
+                </div>
+                <div class="tl-actions">
+                  <div class="tl-stamp" id="stamp-1"></div>
+                  <button class="btn btn-primary btn-sm" id="done-btn-1" onclick="markDone(1)">✔ 1단계 완료</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-dot" id="dot-2" onclick="toggleStep(2)">
+              <span class="step-num">2</span>
+              <span class="done-icon">✓</span>
+            </div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-card" id="card-2">
+              <div class="tl-head" onclick="toggleStep(2)">
+                <div class="tl-head-left">
+                  <div class="tl-head-title">📝 학교생활기록부 기본사항 확인</div>
+                  <div class="tl-head-badges"><span class="badge badge-gray">기본</span></div>
+                </div>
+                <svg class="tl-chevron" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 10.94L2.47 5.41l.94-.94L8 9.06l4.59-4.59.94.94z"/></svg>
+              </div>
+              <div class="tl-body">
+                <p class="tl-intro">학생 기본정보(인적사항)의 오류는 수정 시 정정대장을 작성해야 하므로 사전에 꼼꼼히 점검합니다.</p>
+                <div class="tl-checks">
+                  <div class="tl-check-row"><input type="checkbox" id="r2c1" onchange="saveCheck(this)"><label for="r2c1">학생 성명, 주민등록번호, 성별 오류 여부 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r2c2" onchange="saveCheck(this)"><label for="r2c2">입학일, 학년·반·번호 오류 여부 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r2c3" onchange="saveCheck(this)"><label for="r2c3">보호자 정보(이름, 관계) 정확성 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r2c4" onchange="saveCheck(this)"><label for="r2c4">전입·전출 학생의 기록 누락 여부 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r2c5" onchange="saveCheck(this)"><label for="r2c5">수상경력(학교 주최·주관 수상만) 해당자 입력 완료</label></div>
+                </div>
+                <div class="neis-path">
+                  <span class="np-label">📂 나이스 경로</span>학교생활기록부 → 기본사항 → 학적(인적)사항
+                </div>
+                <div class="tip">
+                  <span class="tip-icon">⚠️</span>
+                  수상경력은 <strong>학교가 주최하거나 주관한 대회</strong>의 수상만 입력 가능합니다. 교육청·외부기관 주최 대회는 입력 불가이며, 초등학교는 상급학교 진학 관련 상을 기재하지 않습니다.
+                </div>
+                <div class="tl-actions">
+                  <div class="tl-stamp" id="stamp-2"></div>
+                  <button class="btn btn-primary btn-sm" id="done-btn-2" onclick="markDone(2)">✔ 2단계 완료</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-dot" id="dot-3" onclick="toggleStep(3)">
+              <span class="step-num">3</span>
+              <span class="done-icon">✓</span>
+            </div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-card" id="card-3">
+              <div class="tl-head" onclick="toggleStep(3)">
+                <div class="tl-head-left">
+                  <div class="tl-head-title">🎭 창의적 체험활동 입력</div>
+                  <div class="tl-head-badges"><span class="badge badge-blue">중요</span></div>
+                </div>
+                <svg class="tl-chevron" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 10.94L2.47 5.41l.94-.94L8 9.06l4.59-4.59.94.94z"/></svg>
+              </div>
+              <div class="tl-body">
+                <p class="tl-intro">자율·동아리·봉사·진로 4개 영역의 시수와 특기사항을 입력합니다. 시수는 학교교육과정 운영표 기준으로 입력하세요.</p>
+                <div class="tl-checks">
+                  <div class="tl-check-row"><input type="checkbox" id="r3c1" onchange="saveCheck(this)"><label for="r3c1">자율활동 시수(학교계획 기준) 및 특기사항 전 학생 입력 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r3c2" onchange="saveCheck(this)"><label for="r3c2">동아리활동 시수 및 특기사항 입력 완료 (자율동아리 포함)</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r3c3" onchange="saveCheck(this)"><label for="r3c3">봉사활동 실적 시수 및 내용 입력 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r3c4" onchange="saveCheck(this)"><label for="r3c4">진로활동 시수 및 특기사항 입력 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r3c5" onchange="saveCheck(this)"><label for="r3c5">창체 각 영역 — 사설기관명·특정 종교명 기재 여부 재점검</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r3c6" onchange="saveCheck(this)"><label for="r3c6">창체 영역별 시수 합계가 교육과정 운영표 시수와 일치</label></div>
+                </div>
+                <div class="neis-path">
+                  <span class="np-label">📂 나이스 경로</span>학교생활기록부 → 창의적체험활동 → 자율/동아리/봉사/진로활동<br>
+                  <span class="np-label">📄 시수 확인</span>교육과정부 → 학사일정 및 교육과정 운영계획서 참조
+                </div>
+                <div class="tip">
+                  <span class="tip-icon">💡</span>
+                  특기사항 미입력 학생이 있으면 마감이 되지 않습니다. 빈칸 학생도 <strong>"특기사항 없음"</strong>이 아닌 활동 참여 내용을 간략히 서술해 주세요.
+                </div>
+                <div class="tl-actions">
+                  <div class="tl-stamp" id="stamp-3"></div>
+                  <button class="btn btn-primary btn-sm" id="done-btn-3" onclick="markDone(3)">✔ 3단계 완료</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-dot" id="dot-4" onclick="toggleStep(4)">
+              <span class="step-num">4</span>
+              <span class="done-icon">✓</span>
+            </div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-card" id="card-4">
+              <div class="tl-head" onclick="toggleStep(4)">
+                <div class="tl-head-left">
+                  <div class="tl-head-title">📚 교과학습발달상황 입력</div>
+                  <div class="tl-head-badges"><span class="badge badge-amber">⚠ 중요</span></div>
+                </div>
+                <svg class="tl-chevron" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 10.94L2.47 5.41l.94-.94L8 9.06l4.59-4.59.94.94z"/></svg>
+              </div>
+              <div class="tl-body">
+                <p class="tl-intro">초등학교는 성취도(수·우·미·양·가)와 과목별 세부능력 및 특기사항을 입력합니다. 1~2학년은 성취도 입력이 없습니다.</p>
+                <div class="tl-checks">
+                  <div class="tl-check-row"><input type="checkbox" id="r4c1" onchange="saveCheck(this)"><label for="r4c1">전 교과 성취도(수/우/미/양/가) 입력 완료 — 3~6학년 해당</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r4c2" onchange="saveCheck(this)"><label for="r4c2">전 교과 세부능력 및 특기사항 전 학생 입력 완료 (빈칸 없음)</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r4c3" onchange="saveCheck(this)"><label for="r4c3">예체능(음악·미술·체육) 성취도 및 특기사항 입력 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r4c4" onchange="saveCheck(this)"><label for="r4c4">영어 과목(3학년 이상) 성취도 및 특기사항 입력 완료</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r4c5" onchange="saveCheck(this)"><label for="r4c5">교과별 평가계획서(학부모 공개 자료)와 입력 결과 일치 확인</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r4c6" onchange="saveCheck(this)"><label for="r4c6">세부능력 특기사항 내 학생 이름 기재 여부 확인 (이름 기재 금지)</label></div>
+                </div>
+                <div class="neis-path">
+                  <span class="np-label">📂 나이스 경로</span>학교생활기록부 → 교과학습발달상황 → 성취도 및 특기사항 입력
+                </div>
+                <div class="tip">
+                  <span class="tip-icon">⚠️</span>
+                  세부능력 특기사항에는 <strong>학생 이름을 직접 쓰지 않습니다</strong>. "수업에 적극 참여함"처럼 모든 학생에게 동일한 문구를 사용하지 마세요. 개개인의 특성과 성장이 드러나게 작성하세요.
+                </div>
+                <div class="tl-actions">
+                  <div class="tl-stamp" id="stamp-4"></div>
+                  <button class="btn btn-primary btn-sm" id="done-btn-4" onclick="markDone(4)">✔ 4단계 완료</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-dot" id="dot-5" onclick="toggleStep(5)">
+              <span class="step-num">5</span>
+              <span class="done-icon">✓</span>
+            </div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-card" id="card-5">
+              <div class="tl-head" onclick="toggleStep(5)">
+                <div class="tl-head-left">
+                  <div class="tl-head-title">🏁 통지표 전산 마감 및 제출</div>
+                  <div class="tl-head-badges"><span class="badge badge-green">최종</span></div>
+                </div>
+                <svg class="tl-chevron" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 10.94L2.47 5.41l.94-.94L8 9.06l4.59-4.59.94.94z"/></svg>
+              </div>
+              <div class="tl-body">
+                <p class="tl-intro">모든 교과 평어 및 출결 입력이 완료되면 나이스에서 통지표 마감을 처리하고, 결재표지와 점검용표지를 출력하여 제출합니다.</p>
+                <div class="tl-checks">
+                  <div class="tl-check-row"><input type="checkbox" id="r5c1" onchange="saveCheck(this)"><label for="r5c1">나이스 통지표 마감 처리 완료 (통지표마감)</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r5c2" onchange="saveCheck(this)"><label for="r5c2">1학기 통지표 결재표지와 점검용표지 출력 및 서명</label></div>
+                  
+                  <!-- 첨부파일 다운로드 영역 -->
+                  <div class="download-container">
+                    <a href="2026 1학기 통지표 결재 표지.hwp" class="download-card" download>
+                      <span class="dl-card-icon">📄</span>
+                      <div class="dl-card-info">
+                        <span class="dl-card-title">2026 1학기 통지표 결재 표지.hwp</span>
+                        <span class="dl-card-sub">통지표 결재용 양식 · 한글 파일</span>
+                        <span class="dl-card-btn">📥 다운로드</span>
+                      </div>
+                    </a>
+                    <a href="2026 1학기 통지표 점검용 표지.hwp" class="download-card" download>
+                      <span class="dl-card-icon">📄</span>
+                      <div class="dl-card-info">
+                        <span class="dl-card-title">2026 1학기 통지표 점검용 표지.hwp</span>
+                        <span class="dl-card-sub">학년별 상호 점검 기록용 양식</span>
+                        <span class="dl-card-btn">📥 다운로드</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="tl-check-row"><input type="checkbox" id="r5c3" onchange="saveCheck(this)"><label for="r5c3">동학년 통지표 상호 점검 완료 (7월 16일 목)</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r5c4" onchange="saveCheck(this)"><label for="r5c4">학년군 통지표 점검 완료 (7월 20일 월)</label></div>
+                  <div class="tl-check-row"><input type="checkbox" id="r5c5" onchange="saveCheck(this)"><label for="r5c5">연구부장 제출 완료 (7월 20일 월, 학년별로 수합해서 제출)</label></div>
+                </div>
+
+                <!-- 일정 시각화 테이블 -->
+                <div class="schedule-box">
+                  <div class="schedule-title">📅 통지표 검토 및 점검 일정</div>
+                  <table class="schedule-table">
+                    <thead>
+                      <tr>
+                        <th>구분</th>
+                        <th>일정</th>
+                        <th>내용</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>동학년 점검</strong></td>
+                        <td><span class="schedule-date">7월 16일(목)</span></td>
+                        <td>동학년 교사 간 통지표 상호 교차 점검 및 수정</td>
+                      </tr>
+                      <tr>
+                        <td><strong>학년군 점검</strong></td>
+                        <td><span class="schedule-date">7월 20일(월)</span></td>
+                        <td>학년군별 상호 점검 및 최종 확인</td>
+                      </tr>
+                      <tr>
+                        <td><strong>연구부장 제출</strong></td>
+                        <td><span class="schedule-date">7월 20일(월)</span></td>
+                        <td>학년군 점검 종료 후 학년별로 수합하여 연구부장 제출</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="neis-path">
+                  <span class="np-label">📂 마감 경로</span>학생생활 → 통지표 → 통지표마감 또는 성적 → 통지표출력 → 통지표마감
+                </div>
+                <div class="tip">
+                  <span class="tip-icon">💡</span>
+                  학교생활기록부 자체 점검표 및 생기부 최종 마감은 <strong>학년말(2학기말)</strong>에 진행하며, 1학기말에는 <strong>통지표 마감</strong>에 주력합니다.
+                </div>
+                <div class="tl-actions">
+                  <div class="tl-stamp" id="stamp-5"></div>
+                  <button class="btn btn-primary btn-sm" id="done-btn-5" onclick="markDone(5)">✔ 5단계 완료</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /timeline -->
+    </section>
+
+    <!-- ─────────── TAB 2: 문구 조합기 ─────────── -->
+    <section class="panel" id="panel-composer">
+      <div class="page-head">
+        <div class="page-title">✏️ 생기부 문구 추천 및 조합기</div>
+        <div class="page-desc">평가계획서·기준안 파일을 첨부하면 내용을 확인하며 문구를 선택·조합하고 복사할 수 있습니다.</div>
+      </div>
+
+      <div class="info-banner">
+        <strong>📎 사용 방법</strong> &nbsp;①&nbsp;아래에 평가계획서·교과기준안 파일을 업로드하여 내용을 확인합니다. &nbsp;②&nbsp;문구 라이브러리에서 원하는 문장을 클릭하면 조합창에 자동으로 추가됩니다. &nbsp;③&nbsp;조합창에서 수정 후 복사하여 나이스에 바로 붙여넣기 하세요.
+      </div>
+
+      <div class="composer-layout">
+
+        <!-- 파일 업로드 -->
+        <div>
+          <div class="card">
+            <div class="card-pad">
+              <div class="card-title">📂 평가 자료 파일 첨부</div>
+              <div class="upload-zone" id="upload-zone"
+                ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+                <input type="file" id="file-input" multiple
+                  accept=".txt,.pdf,.hwp,.hwpx,.docx,.doc,.xlsx,.xls"
+                  onchange="handleFiles(event)">
+                <div class="uz-icon">📁</div>
+                <div class="uz-title">클릭하거나 파일을 끌어다 놓으세요</div>
+                <div class="uz-sub">평가계획서, 교과기준안, 평가과제 파일 첨부</div>
+                <div class="type-tags">
+                  <span class="type-tag">TXT</span>
+                  <span class="type-tag">PDF</span>
+                  <span class="type-tag">HWP</span>
+                  <span class="type-tag">HWPX</span>
+                  <span class="type-tag">DOCX</span>
+                </div>
+              </div>
+              <div class="file-success" id="file-success">
+                <span>✅</span><span id="file-success-text"></span>
+              </div>
+              <div class="file-preview-box" id="file-preview"></div>
+              <div class="upload-note">
+                ※ TXT 파일은 내용을 직접 미리볼 수 있습니다. PDF·HWP 등은 파일명만 표시됩니다.<br>
+                ※ 첨부 파일은 이 기기에서만 처리되며 인터넷으로 전송되지 않습니다.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 문구 라이브러리 -->
+        <div>
+          <div class="card">
+            <div class="card-pad">
+              <div class="card-title">📚 문구 라이브러리</div>
+              <div class="cat-tabs">
+                <button class="cat-tab active" onclick="setCat('국어')">📖 국어</button>
+                <button class="cat-tab" onclick="setCat('수학')">📐 수학</button>
+                <button class="cat-tab" onclick="setCat('사회')">🌍 사회</button>
+                <button class="cat-tab" onclick="setCat('과학')">🔬 과학</button>
+                <button class="cat-tab" onclick="setCat('음악')">🎵 음악</button>
+                <button class="cat-tab" onclick="setCat('미술')">🎨 미술</button>
+                <button class="cat-tab" onclick="setCat('영어')">🌐 영어</button>
+                <button class="cat-tab" onclick="setCat('체육')">⚽ 체육</button>
+                <button class="cat-tab" onclick="setCat('도덕')">🌱 도덕</button>
+              </div>
+              <div class="phrase-list" id="phrase-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 조합 출력 -->
+        <div class="composer-full">
+          <div class="card">
+            <div class="card-pad">
+              <div class="card-title">
+                📝 문구 조합창
+                <span style="font-size:12.5px;font-weight:500;color:var(--text-lo);">— 문구를 클릭하면 자동 추가됩니다. 직접 수정도 가능합니다.</span>
+              </div>
+              <div class="output-wrap">
+                <textarea id="output-area"
+                  placeholder="왼쪽 라이브러리에서 문구를 클릭하면 여기에 추가됩니다. 직접 입력하거나 수정해 사용하세요."
+                  oninput="updateBytes()"></textarea>
+              </div>
+              <div class="byte-bar">
+                <span class="byte-val" id="byte-val">0 bytes</span>
+                <span style="color:var(--text-dim);font-size:12px;">/ 권장 1,500 bytes</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="copyOutput()">📋 복사하기</button>
+                <button class="btn btn-ghost" onclick="clearOutput()">🗑️ 비우기</button>
+                <button class="btn btn-ghost" onclick="addNL()">↵ 줄바꿈</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────── TAB 3: 자가 점검표 ─────────── -->
+    <section class="panel" id="panel-checklist">
+      <div class="page-head">
+        <div class="page-title">✅ 학기말 나이스 자가 점검표</div>
+        <div class="page-desc">항목을 클릭하면 체크되고 완료 시각이 기록됩니다. 진행 상황은 자동으로 저장됩니다.</div>
+      </div>
+
+      <div class="prog-hero">
+        <div class="prog-ring">
+          <div class="prog-pct" id="prog-pct">0%</div>
+          <div class="prog-lbl">완료율</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title" id="prog-title">점검을 시작해보세요! 💪</div>
+          <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+          <div class="prog-count" id="prog-count">0 / 0 항목 완료</div>
+        </div>
+      </div>
+
+      <div class="cl-toolbar">
+        <button class="btn btn-ghost btn-sm" onclick="expandAll()">⬇ 전체 펼치기</button>
+        <button class="btn btn-ghost btn-sm" onclick="collapseAll()">⬆ 전체 접기</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetAll()">🔄 초기화</button>
+      </div>
+
+      <div id="cl-container"></div>
+    </section>
+
+    <!-- ─────────── 생기부 문구 데이터 ─────────── -->
+    <script>
+const PHRASES = {
+  '국어': [
+    {l:'high', t:'글에 나타난 인물의 마음이나 생각에 깊이 공감하고, 자신의 경험과 비교하여 느낀 점을 논리적이고 창의적으로 서술함.'},
+    {l:'high', t:'시나 소설 등 문학 작품을 읽고 주제와 분위기를 파악하는 능력이 뛰어나며, 작품 속 인물의 특징을 입체적으로 분석하여 표현함.'},
+    {l:'high', t:'논설문이나 설명문을 읽고 글의 짜임과 주장하는 바의 타당성을 정확히 판단하며, 자신의 의견을 타당한 근거를 들어 설득력 있게 글로 씀.'},
+    {l:'high', t:'일상 속 다양한 주제에 관해 글을 쓸 때 짜임새 있는 구조로 문단을 구성하며, 어휘력이 풍부하고 문장 간의 연결이 매우 자연스러움.'},
+    {l:'high', t:'독서 습관이 훌륭하여 읽은 글의 내용을 깊이 이해하고 질문을 던지며, 글쓴이의 의도를 파악하여 적극적으로 비판적 독서를 실천함.'},
+    {l:'high', t:'회의나 모둠 토의에서 토의 절차를 잘 준수하고, 모둠원들의 의견을 조율하며 합리적인 해결 방안을 제시하는 능력이 돋보임.'},
+    {l:'high', t:'비유적 표현의 특성과 효과를 잘 알고 이를 활용하여 자신의 생각이나 개성을 독창적이고 아름다운 글로 잘 표현함.'},
+    {l:'high', t:'다양한 매체 자료(도표, 영상 등)에 나타난 정보를 사실과 의견으로 정확히 구분하고, 매체의 특성을 살려 효과적으로 발표함.'},
+    {l:'high', t:'글의 전개 방식과 문맥을 파악하며 읽는 속도와 태도가 우수하고, 모르는 어휘를 문맥 속에서 스스로 유추해내는 능력이 탁월함.'},
+    {l:'mid', t:'다른 사람의 이야기를 끝까지 집중하여 경청하며, 일상적인 대화에서 자신의 생각과 대화 주제를 알맞게 전달할 수 있음.'},
+    {l:'mid', t:'글을 읽고 주요 사건과 줄거리를 파악하며, 등장인물의 행동에 대한 자신의 생각을 단문 형태로 이야기할 수 있음.'},
+    {l:'mid', t:'설명하는 글을 읽고 설명하려는 대상과 그 특징을 설명문 내용 속에서 찾아내어 바르게 요약함.'},
+    {l:'mid', t:'일상에서 겪은 일을 바탕으로 시간 순서에 따라 차근차근 글을 쓰며, 문장의 호응 관계를 지켜 의미가 통하게 기술함.'},
+    {l:'mid', t:'제안하는 글이나 주장하는 글에서 자신의 의견과 그 의견을 뒷받침하는 기본적인 근거를 한두 가지 제시하며 씀.'},
+    {l:'mid', t:'학급 회의나 모둠 활동 시 적극적으로 발언하며, 친구들의 의견을 경청하고 의사결정 과정에 원만히 참여함.'},
+    {l:'mid', t:'시나 노래 등 간단한 문학 작품을 감상한 후, 자신이 인상 깊었던 문구나 장면을 고르고 그 이유를 솔직하게 표현함.'},
+    {l:'mid', t:'일상적인 어휘를 적절히 활용하여 문장을 구성할 수 있으며, 맞춤법과 문장 부호의 쓰임을 의식하며 글을 쓰고자 노력함.'},
+    {l:'mid', t:'도서실을 자주 이용하여 흥미 있는 주제의 책을 자발적으로 선택해 읽으며, 독서 후 기억에 남는 내용을 정리함.'},
+    {l:'mid', t:'사실과 의견을 구분하는 기본적인 기준을 이해하고 있으며, 제시된 글 속에서 사실적인 문장을 바르게 찾아낼 수 있음.'},
+    {l:'low', t:'상대방의 말을 끝까지 집중해서 듣는 습관을 기르고 있으며, 대화할 때 주제에서 벗어나지 않고 말하려는 노력이 필요함.'},
+    {l:'low', t:'글을 읽고 중심 내용을 파악하는 데 다소 어려움이 있으나, 교사의 안내와 단서 질문을 통해 핵심 줄거리를 찾아내려 노력함.'},
+    {l:'low', t:'자신의 생각을 조리 있게 문장으로 표현하는 것이 다소 서툴지만, 일기 쓰기나 짧은 글짓기 연습을 통해 문장 구성력을 보완하고 있음.'},
+    {l:'low', t:'읽기 속도가 다소 느린 편으로 단어와 어절을 소리 내어 읽으며 문맥을 이해하려는 노력을 꾸준히 하고 있음.'},
+    {l:'low', t:'주장하는 글을 쓸 때 의견에 알맞은 객관적인 근거를 마련하는 것이 부족하지만, 안내판이나 예시 글을 참고해 작성하려 노력함.'},
+    {l:'low', t:'모둠 토의 활동에서 자신의 생각을 자신 있게 표현하는 태도를 키우는 중이며, 친구들의 대화 흐름을 따라가려고 애씀.'},
+    {l:'low', t:'문학 작품의 흐름이나 인물의 성격을 파악하는 감상 능력을 기르기 위해 다양한 쉬운 독서 활동을 병행하고 있음.'},
+    {l:'low', t:'어휘력이 제한적이어서 글을 쓸 때 표현의 반복이 잦으나, 국어사전을 활용해 새로운 낱말을 익히며 표현력을 넓히고 있음.'},
+    {l:'low', t:'문장 부호의 역할과 사용 위치가 서툴러 문장이 길어지는 경향이 있어, 짧은 문장 단위로 끊어 쓰는 연습을 하고 있음.'},
+    {l:'low', t:'발표할 때 말의 빠르기와 목소리 크기가 불안정하여, 친구들 앞에서 차분하게 생각을 발표하는 연습을 지속해서 실천 중임.'}
+  ],
+  '수학': [
+    {l:'high', t:'수학적 개념과 원리를 깊이 이해하고 있으며, 실생활의 복잡한 문제를 수학적 모델로 변환하여 창의적이고 논리적으로 해결함.'},
+    {l:'high', t:'계산 절차가 정확하고 신속하며, 다양한 문제 해결 전략(도형 그리기, 규칙 찾기 등)을 스스로 선택하여 효율적으로 풀이함.'},
+    {l:'high', t:'도형의 성질과 공간 감각이 탁월하여, 복잡한 입체도형이나 평면도형의 성질을 직관적으로 이해하고 논리적으로 증명함.'},
+    {l:'high', t:'분수와 소수의 사칙계산 원리를 확실히 인지하고 다양한 형태의 혼합 계산 능력이 뛰어나며, 실수가 거의 없음.'},
+    {l:'high', t:'표와 그래프를 보고 자료의 특징이나 경향성을 정확히 분석하며, 통계 자료가 주는 숨은 의미를 예측하고 해석하는 능력이 우수함.'},
+    {l:'high', t:'수학 문제 해결 시 풀이 과정을 명확하고 논리적인 언어로 조리 있게 서술하며, 서술형 평가에서 완벽한 답안을 작성함.'},
+    {l:'high', t:'규칙성 탐구 능력이 뛰어나 배열이나 수의 나열 속에서 패턴을 재빠르게 찾아내고, 이를 일반화된 규칙으로 식으로 설명함.'},
+    {l:'high', t:'수학 놀이나 조작 교구 활용 수업에서 주도적인 역할을 하며, 새로운 문제 상황에서도 당황하지 않고 탐구심을 발휘함.'},
+    {l:'high', t:'단위 환산 및 수 감각이 예리하여 어림하기와 측정을 정교하게 수행하며, 오차를 수학적으로 판단하는 태도가 돋보임.'},
+    {l:'high', t:'수학에 대한 과제 집착력이 강해 어려운 심화 문제도 흥미를 느끼고 끝까지 스스로 풀이해 내는 열정을 지님.'},
+    {l:'mid', t:'기초적인 수학 법칙과 연산 개념을 잘 파악하고 있으며, 주어진 기본 유형의 연습 문제를 막힘없이 해결함.'},
+    {l:'mid', t:'자릿수가 큰 수의 덧셈, 뺄셈, 곱셈, 나눗셈 계산 과정을 이해하고 연산 문제를 성실하게 풀어내는 능력을 갖춤.'},
+    {l:'mid', t:'도형의 기본적인 명칭(선분, 직선, 다각형 등)과 성질을 알고 있으며, 모눈종이나 교구를 활용해 도형을 바르게 그림.'},
+    {l:'mid', t:'분수와 소수의 크기 비교 및 간단한 덧셈과 뺄셈 과정을 절차에 따라 정확하게 수행함.'},
+    {l:'mid', t:'주어진 원자료를 분류하고 세어 표를 완성할 수 있으며, 표를 바탕으로 막대그래프나 꺾은선그래프를 바르게 작성함.'},
+    {l:'mid', t:'문제 상황을 파악하여 알맞은 덧셈식이나 곱셈식으로 수학 식을 세울 수 있고, 문제의 정답을 성실히 구함.'},
+    {l:'mid', t:'교사의 설명과 교과서에 제시된 문제 풀이 과정을 충실히 따라가며, 배운 내용을 실생활에 유용하게 적용해 보려 함.'},
+    {l:'mid', t:'주변 사물의 길이, 들이, 무게 등 다양한 측정 영역에서 알맞은 단위를 선택하고 측정 도구를 조작함.'},
+    {l:'mid', t:'서술형 문제 풀이 시, 주어진 조건을 차근차근 짚어가며 계산 과정과 답을 차례대로 작성하는 기본기를 갖춤.'},
+    {l:'mid', t:'수학적 기호와 용어를 바르게 이해하고 적절한 용어를 사용하여 수학 시간 질문에 성실히 답변함.'},
+    {l:'low', t:'기본 연산 계산에서 단순 실수가 잦은 편이나, 오답 노트를 작성하고 반복해서 풀어보며 오차를 줄이려 노력함.'},
+    {l:'low', t:'문장으로 된 서술형 문제를 읽고 어떤 연산을 적용해야 하는지 판단하기 어려워하지만, 교사의 힌트에 따라 차근차근 식을 세움.'},
+    {l:'low', t:'나눗셈의 원리와 계산 과정에서 몫 and 나머지의 관계를 이해하는 데 시간이 걸리나, 구체물을 활용한 나눗셈 연습을 성실히 수행함.'},
+    {l:'low', t:'도형의 이동(밀기, 뒤집기, 돌리기)과 같이 머릿속으로 조작하는 활동이 다소 서툴지만, 조작 교구로 직접 확인하며 보완함.'},
+    {l:'low', t:'분수와 소수의 덧셈과 뺄셈 시 통분이나 소수점 맞추기 단계를 놓칠 때가 있으나, 피드백을 통해 계산 방식을 교정 중임.'},
+    {l:'low', t:'자료를 수집하여 분류하는 과정에서 꼼꼼함이 요구되며, 표를 보고 해석하는 단답형 질문에 성실히 대답하려 애씀.'},
+    {l:'low', t:'계산 과정에서 끈기가 부족해 쉽게 지치지만, 짧은 시간 집중하여 간단한 기본 계산 문제를 스스로 완수하는 습관을 기르고 있음.'},
+    {l:'low', t:'길이의 합과 차를 계산할 때 받아올림과 받아내림을 혼동하나, 자릿수 맞추기 기본 훈련을 통해 실력을 점차 향상시키고 있음.'},
+    {l:'low', t:'수학 용어(선분, 반직선, 평행 등)의 개념 정립에 혼선이 있으나, 그림 예시와 매칭해보며 용어의 의미를 점차 익혀가는 중임.'},
+    {l:'low', t:'연산의 빠르기보다 원리의 정확한 이해에 집중하도록 교사의 개별 도움을 받고 있으며, 이해도를 높이기 위한 개별 과제를 성실히 함.'},
+    {l:'low', t:'나눗셈의 원리와 계산 과정에서 몫과 나머지의 관계를 이해하는 데 시간이 걸리나, 구체물을 활용한 나눗셈 연습을 성실히 수행함.'}
+  ],
+  '사회': [
+    {l:'high', t:'우리 고장의 역사와 문화유산에 깊은 관심을 가지고 탐구하며, 지리적 특징과 실생활의 연관성을 깊이 있게 분석함.'},
+    {l:'high', t:'지도 읽기 능력과 공간 인지력이 뛰어나 방위, 기호, 축척 등을 올바르게 해석하고, 백지도를 활용한 공간 탐색이 우수함.'},
+    {l:'high', t:'민주주의와 지방 자치 단체의 역할 및 우리 지역의 문제를 해결하기 위한 주민 참여의 필요성을 논리적으로 설명함.'},
+    {l:'high', t:'역사적 인물이나 주요 역사 사건에 대한 비판적 탐구 능력이 돋보이며, 역사적 맥락 속에서 오늘날의 의의를 도출해 냄.'},
+    {l:'high', t:'우리 사회의 다양성과 경제 활동의 연관 관계를 잘 이해하고 있으며, 합리적 소비와 기회비용 개념을 경제 실생활 문제에 대입함.'},
+    {l:'high', t:'시사 정보나 사회 이슈에 민감하게 반응하여 신문 자료나 뉴스를 비판적으로 읽고 토론에서 뛰어난 논리력을 보임.'},
+    {l:'high', t:'모둠별 사회 탐구 활동 및 보고서 작성 시 자료 수집(인터넷 검색, 인터뷰 등)과 편집을 체계적으로 주도함.'},
+    {l:'high', t:'기후 환경과 인간 생활의 상호 작용 관계를 세계 지도를 보며 설명할 수 있으며, 기후 변화에 대한 환경 보전 의식이 높음.'},
+    {l:'high', t:'헌법의 가치와 국민의 기본권 및 의무의 충돌 상황을 이해하고, 이를 조율하는 사법부와 헌법재판소의 역할을 바르게 이해함.'},
+    {l:'high', t:'세계의 문화 다양성을 존중하며, 문화적 편견에서 벗어나 공존의 가치를 실천하려는 다문화 감수성이 매우 풍부함.'},
+    {l:'mid', t:'우리 고장의 대표적인 지리적 특징과 주요 공공기관의 이름을 알고 있으며 그 역할에 대해 설명할 수 있음.'},
+    {l:'mid', t:'지도의 범례와 방위 표시를 읽고 대략적인 목적지의 방향과 거리를 지도 상에서 찾아내는 활동에 성실히 동참함.'},
+    {l:'mid', t:'주민 참여의 사례(주민 투표, 민원 신청 등)를 조사하여 주민 참여가 우리 지역사회에 미치는 영향을 바르게 나열함.'},
+    {l:'mid', t:'교과서에 나오는 역사적 인물(예: 단군왕검, 세종대왕 등)의 주요 업적과 시대적 특징을 성실히 학습하고 대답함.'},
+    {l:'mid', t:'가계와 기업의 경제적 역할 및 현명한 소비 선택 기준을 기초 개념을 중심으로 바르게 분류하고 설명함.'},
+    {l:'mid', t:'기후와 지형적 영향에 따라 사람들의 의식주 생활 모습이 어떻게 달라지는지 기본 예시와 매칭할 수 있음.'},
+    {l:'mid', t:'사회 탐구 모둠 과제에서 주어지는 자신의 역할을 회피하지 않고 자료 수집이나 조사 기록 등의 임무를 충실히 수행함.'},
+    {l:'mid', t:'법의 필요성과 일상 속 생활 법률 사례를 알고, 우리 생활을 편리하고 안전하게 유지해 주는 규범의 고마움을 인지함.'},
+    {l:'mid', t:'다양한 나라의 기후와 위치적 특징을 백지도 및 지구본에서 성실히 찾아 표시하고 핵심 단어를 요약함.'},
+    {l:'mid', t:'우리 지역의 환경 문제나 교통 문제 해결 방안을 토의할 때 상식적이고 합리적인 수준의 아이디어를 제안함.'},
+    {l:'low', t:'지도의 기본 요소(방위, 기호)를 도면에서 읽어내는 공간 독해력이 다소 미흡하나, 보조 활동지를 활용하여 점차 익히고 있음.'},
+    {l:'low', t:'공공기관과 일반 사설 단체의 역할 구분에 혼선이 있지만, 직접 현장 방문 사진이나 사례를 보며 조금씩 이해를 넓힘.'},
+    {l:'low', t:'지방 자치 제도의 주체나 민주적 해결 방식의 세부 절차를 낯설어하나, 모의 학급 회의 경험을 통해 민주주의 가치를 체험함.'},
+    {l:'low', t:'역사적 연대기나 시대순 사건 흐름을 파악하는 데 다소 어려움을 느끼지만, 역사 카드 놀이를 통해 시대 구분을 익히는 중임.'},
+    {l:'low', t:'기회비용과 합리적 소비 개념을 이해하는 데 도움이 필요하지만, 실제 모의 시장 놀이를 통해 개념을 구체화함.'},
+    {l:'low', t:'세계 기후의 특징적 식생활이나 주거 생활 모습을 외우기 어려워하지만, 영상 시각 자료를 활용하여 호기심을 유지하려 노력함.'},
+    {l:'low', t:'모둠 조사 보고서 제출 시 자료 조사의 양이 다소 부족하지만, 모둠원들과의 대화를 나누며 협력하고자 하는 의지를 보임.'},
+    {l:'low', t:'경제 활동 속에서 수입과 지출의 관계를 균형 있게 이해하는 훈련이 필요하며, 꾸준한 개별 학습 안내로 극복 중임.'},
+    {l:'low', t:'환경 문제의 심각성에 대해 인지하되 이를 구체적인 실천 행동(분리수거 등)으로 연결하도록 지속적인 지도가 필요함.'},
+    {l:'low', t:'사회적 갈등 해결 방식에서 자신의 입장만 고집하는 경향이 있어, 타인의 의견에 귀 기울이고 절충안을 수용하는 훈련 중임.'}
+  ],
+  '과학': [
+    {l:'high', t:'자연 현상에 대한 탐구심과 관찰력이 예리하여 과학적인 호기심을 바탕으로 가설을 설정하고 탐구 과정을 주도적으로 설계함.'},
+    {l:'high', t:'실험 기구(스포이트, 온도계, 현미경 등)를 다루는 조작 능력이 정확하고 정교하며, 안전 수칙을 철저히 지키며 안전하게 실험함.'},
+    {l:'high', t:'실험 결과를 도표나 그래프로 한눈에 알아보기 쉽게 정량화하여 기록하며, 관찰 사실에 기반한 논리적 결론 도출이 탁월함.'},
+    {l:'high', t:'물리의 전기 회로, 빛의 굴절 등 어려운 추상적 물리 법칙을 직관적으로 이해하고 회로를 독창적으로 연결해 냄.'},
+    {l:'high', t:'동식물의 한살이와 생태계 생물 간의 상호 작용 구조를 생명 존중의 가치와 함께 환경 연계적 측면에서 깊이 이해함.'},
+    {l:'high', t:'물질의 성질 변화(물리 변화, 화학 변화) 및 용해와 석출의 개념을 정밀한 분량 측정 실험을 통해 과학적으로 증명함.'},
+    {l:'high', t:'지구와 우주 영역(달의 모양 변화, 태양계 행성 등)에 대한 천체 공간 지각력이 뛰어나 움직임의 인과 관계를 정확히 이해함.'},
+    {l:'high', t:'과학적 원리를 실생활의 유용한 도거나 발명품 아이디어와 결합시키는 응용 및 융합적 사고력이 우수함.'},
+    {l:'high', t:'실험 중 예상치 못한 비정상 데이터가 발생했을 때, 변인 통제의 오류 요인을 과학적으로 추론하고 재실험을 자발적으로 수행함.'},
+    {l:'high', t:'과학 교과 전반에 걸쳐 학구열이 매우 높으며, 최신 과학 기술 이슈나 친환경 대체 에너지 문제에 대한 관심이 풍부함.'},
+    {l:'mid', t:'일상 속 과학 법칙에 흥미를 느끼며, 실험 예고 시 실험 안내서와 교과서 지침에 따라 실험을 차분히 수행함.'},
+    {l:'mid', t:'기본적인 실험 조작 도구(돋보기, 온도계 등)의 정확한 눈금 읽기 방법을 익혀 오차 범위를 줄이며 기록할 수 있음.'},
+    {l:'mid', t:'실험 전 가설을 나름대로 유추해보고, 실험 후 나타난 결과를 현상 그대로 기록하여 정리하는 성실함을 지님.'},
+    {l:'mid', t:'자석의 성질이나 물의 세 가지 상태 변화 등 대표적인 과학 현상을 관찰을 통해 바르게 정리하고 핵심 단어로 기술함.'},
+    {l:'mid', t:'동물의 한살이 과정과 식물의 구조(뿌리, 줄기, 잎 등)를 그림과 실물 표본을 보며 비교하고 일치하는 특징을 찾음.'},
+    {l:'mid', t:'혼합물의 분리 등 일상생활에 유용한 정화 방법 실험에서 지침대로 분리 과정을 완수하여 결과물을 얻어냄.'},
+    {l:'mid', t:'지구의 자전과 공전의 대략적인 개념과 그로 인한 낮과 밤의 반복 현상을 시뮬레이션 교재로 이해함.'},
+    {l:'mid', t:'모둠 과학 활동 시 실험 준비물을 배치하고 역할을 분담하여 조원들과 함께 조화롭게 협동하여 실험함.'},
+    {l:'mid', t:'실험실 안전 수칙(보안경 착용, 실험 복장 단정 등)을 잘 지키며, 약품 처리 및 폐수 처리 규칙을 잘 이행함.'},
+    {l:'mid', t:'자연 보호 및 생태계 보호의 중요성을 인식하고 있으며, 플라스틱 줄이기 등 작은 환경 실천에 긍정적으로 임함.'},
+    {l:'low', t:'실험 과정에서 변인 통제(실험 조건 맞추기)를 자꾸 잊거나 헷갈려하지만, 교사의 피드백을 받아 다시 수정함.'},
+    {l:'low', t:'눈금을 읽을 때 시선의 높이를 맞추지 않아 발생하는 오차가 있으나, 바른 측정 자세를 익히며 오차 범위를 줄이고 있음.'},
+    {l:'low', t:'실험 보고서 작성 시 관찰한 현상과 주관적인 느낌을 혼동하여 적지만, 사실적 관찰을 적는 방법을 개별 지도를 통해 보완함.'},
+    {l:'low', t:'생소한 과학 용어(증발, 응결, 전도 등)의 개념 암기에 시간이 걸리나, 실생활 연상 그림 카드 놀이를 통해 익혀가고 있음.'},
+    {l:'low', t:'실험 도구를 서툴게 다뤄 안전 사고의 우려가 있으므로, 실험 전 조작 주의 사항을 미리 소리 내어 읽고 차분히 조작하도록 유도함.'},
+    {l:'low', t:'여러 조건이 얽혀 있는 복잡한 화학/물리 실험의 순서를 자주 혼동하지만, 순서도를 참고하여 단계별로 완수하고 있음.'},
+    {l:'low', t:'천체의 겉보기 운동(별자리의 위치 변화 등)의 공간 회전 원리를 어려워하나, 플라네타리움 가상 프로그램으로 간접 보완함.'},
+    {l:'low', t:'모둠 실험 과정에서 소극적으로 참여하는 경향이 있어, 쉽고 확실한 실험 기구 챙기기 역할을 주며 참여를 적극 독려함.'},
+    {l:'low', t:'실험 결과를 바탕으로 결론을 유추하는 추론력이 다소 미흡하나, 예시 템플릿의 문장을 완성해보는 형태로 연습 중임.'},
+    {l:'low', t:'자연 생태 현상에 집중하는 시간이 짧지만, 흥미를 끄는 동물 관찰 일지 쓰기 등을 통해 과학에 흥미를 느끼도록 돕고 있음.'},
+    {l:'high', t:'과학적 원리를 실생활의 유용한 도구나 발명품 아이디어와 결합시키는 응용 및 융합적 사고력이 우수함.'}
+  ],
+  '음악': [
+    {l:'high', t:'음정과 박자에 대한 감각이 탁월하며, 다양한 악곡을 정확하고 아름답게 노래하거나 연주하는 능력이 뛰어남.'},
+    {l:'high', t:'악보를 읽는 능력이 뛰어나 리듬꼴과 음이름을 빠르게 파악하며, 초견으로도 정확하게 연주하거나 노래할 수 있음.'},
+    {l:'high', t:'음악의 빠르기, 셈여림, 음색 등 음악 요소를 민감하게 인식하고, 곡의 분위기에 맞는 표현력으로 감성적인 연주를 선보임.'},
+    {l:'high', t:'다양한 장르의 음악(국악, 클래식, 팝 등)을 즐겁게 감상하며, 음악의 문화적·역사적 배경을 연결하여 이해하는 안목이 탁월함.'},
+    {l:'high', t:'악기 연주 기능이 매우 능숙하여 학급 공연이나 발표회에서 두각을 나타내며, 음악을 통해 학급 분위기를 긍정적으로 이끔.'},
+    {l:'high', t:'음악 창작 활동에서 독창적인 멜로디나 리듬을 만들어내며, 악보나 그림악보에 표현하는 창의적인 음악적 역량이 돋보임.'},
+    {l:'high', t:'합창이나 합주 활동에서 자신의 파트를 충실히 익히면서도 다른 파트의 소리에 귀 기울여 조화로운 앙상블을 만들어냄.'},
+    {l:'high', t:'국악 장단과 선법의 특징을 잘 이해하며, 민요나 판소리 등 전통 음악 학습에 적극적으로 참여하고 그 아름다움을 소중히 여김.'},
+    {l:'high', t:'음악을 듣고 느낌과 생각을 풍부한 어휘로 표현하며, 음악 감상문이나 발표에서 음악의 표현 요소를 정확하게 분석함.'},
+    {l:'high', t:'박자에 맞추어 신체로 표현하는 율동 활동에 두드러진 리듬감을 보이며, 다양한 신체 타악기 활동을 통해 창의적으로 음악을 즐김.'},
+    {l:'high', t:'음악 수업에 대한 흥미와 열의가 매우 높아 음악 활동 시간에 주도적으로 참여하며, 새로운 악곡도 빠르게 익혀내는 학습력이 탁월함.'},
+    {l:'high', t:'음악의 기초 이론(음표, 쉼표, 박자 기호 등)을 정확히 이해하고, 이를 연주나 노래 활동에 올바르게 적용하여 정확한 음악적 표현을 함.'},
+    {l:'mid', t:'음악 시간에 꾸준히 참여하며 배운 노래와 연주 방법을 반복 연습하여 정확도를 높여가고 있음.'},
+    {l:'mid', t:'악기 연주 시 기본적인 자세와 주법을 익혀 간단한 악곡을 무리 없이 연주할 수 있음.'},
+    {l:'mid', t:'음악 감상 시간에 집중하여 곡의 전체적인 분위기와 특징을 바르게 파악하고 소감을 표현함.'},
+    {l:'mid', t:'합창 활동에서 자신의 파트를 익혀 음정과 박자에 맞추어 참여하며, 앙상블에서 맡은 역할을 성실히 수행함.'},
+    {l:'mid', t:'국악 악기(장구, 단소 등)를 배우는 데 관심을 갖고 기초 주법을 익혀 간단한 장단을 칠 수 있음.'},
+    {l:'mid', t:'음악 이론의 기초(4분음표, 2분음표 등)를 이해하고 악보를 보며 간단한 리듬을 읽어낼 수 있음.'},
+    {l:'low', t:'노래 부르기에 다소 소극적이지만, 음악 시간에 자리를 지키며 친구들과 함께 참여하려는 의지를 보임.'},
+    {l:'low', t:'악기 연주 시 주법이 아직 서툴지만 꾸준히 연습하며 조금씩 능숙해지고 있는 노력이 보임.'},
+    {l:'low', t:'음악 이론 개념이 다소 어렵게 느껴지나, 교사의 반복 설명과 개별 지도를 통해 기초 개념을 다지고 있음.'}
+  ],
+  '미술': [
+    {l:'high', t:'미술 작품을 제작할 때 주제에 맞는 독창적인 표현 방법을 스스로 탐색하며, 완성도 높은 창의적 작품을 만들어냄.'},
+    {l:'high', t:'색의 3요소(색상, 명도, 채도)를 잘 이해하고, 색채 배합을 통해 작품의 분위기와 감정을 효과적으로 전달하는 능력이 뛰어남.'},
+    {l:'high', t:'소묘 및 채색 능력이 탁월하여 대상의 형태와 질감을 사실적으로 묘사하며, 세밀한 표현에도 뛰어난 집중력을 발휘함.'},
+    {l:'high', t:'다양한 미술 재료(수채화, 아크릴, 목탄 등)의 특성을 잘 파악하고 주제에 맞게 적절히 선택하여 개성 있는 작품을 완성함.'},
+    {l:'high', t:'미술 작품을 감상할 때 작가의 의도와 시대적 배경을 파악하며, 작품에서 느낀 점을 풍부한 감수성으로 표현함.'},
+    {l:'high', t:'조형의 원리(통일, 균형, 강조, 비례 등)를 이해하고, 작품 제작 과정에서 이를 의도적으로 적용하는 조형 감각이 탁월함.'},
+    {l:'high', t:'입체 조형 활동에서 공간을 창의적으로 활용하며, 다양한 재료를 조합하여 독창적인 3D 작품을 완성하는 능력이 돋보임.'},
+    {l:'high', t:'자신의 생각이나 경험을 미술로 표현할 때 상징적인 이미지나 독특한 구도를 사용하여 예술적인 메시지를 효과적으로 전달함.'},
+    {l:'high', t:'디지털 미디어를 활용한 미술 표현 활동에서 창의적인 발상과 기술적 활용 능력이 두드러져 독창적인 디지털 작품을 만들어냄.'},
+    {l:'high', t:'모둠 미술 프로젝트에서 아이디어를 제안하고 구현 과정을 주도하며, 협력하는 가운데 예술적 성과물을 함께 만들어내는 리더십이 있음.'},
+    {l:'high', t:'전통 미술 양식(민화, 서예, 도자기 등)에 관심이 많으며, 우리 전통 미술의 아름다움을 이해하고 현대적으로 재해석하는 시도를 함.'},
+    {l:'high', t:'미술 포트폴리오를 스스로 정리하고 작품 제작 과정을 기록하며, 완성 후 자신의 작품을 비평적으로 평가하고 다음 작품에 반영하는 성장 의식이 있음.'},
+    {l:'mid', t:'미술 재료를 다루는 기본 기능을 익혀 주어진 주제에 맞게 꾸준히 작품을 완성해내는 성실함이 있음.'},
+    {l:'mid', t:'색깔과 형태를 조합하여 나만의 작품을 만드는 것을 즐기며, 미술 활동에 활발하게 참여함.'},
+    {l:'mid', t:'미술 작품 감상 시간에 집중하여 작품의 특징을 파악하고 자신의 느낌을 단문으로 표현할 수 있음.'},
+    {l:'mid', t:'그림 그리기나 만들기 활동 시 완성도를 높이려는 꼼꼼한 태도를 보이며, 세부 표현에도 정성을 다함.'},
+    {l:'mid', t:'다양한 미술 표현 기법(콜라주, 스텐실 등)을 배우는 것에 흥미를 느끼며, 새로운 기법 도전을 즐거워함.'},
+    {l:'mid', t:'작품 제작 후 자신의 표현 의도를 친구들 앞에서 간략하게 설명할 수 있으며, 발표 과정에서 자신감이 조금씩 향상되고 있음.'},
+    {l:'low', t:'미술 활동에 참여하는 것을 부담스러워하지만, 간단한 색칠 활동 등 쉬운 과제부터 시작하여 완성의 기쁨을 경험하도록 돕고 있음.'},
+    {l:'low', t:'작품 표현이 다소 단조로운 편이지만, 다양한 재료를 탐색하면서 자신만의 표현 방법을 서서히 찾아가고 있음.'},
+    {l:'low', t:'미술 도구를 정리하고 관리하는 습관이 아직 부족하나, 수업 후 주변을 정리하는 것부터 차근차근 실천해나가고 있음.'}
+  ],
+  '영어': [
+    {l:'high', t:'원어민에 가까운 발음으로 영어를 자신감 있게 말하며, 다양한 표현을 적절히 활용하여 의사소통 능력이 매우 뛰어남.'},
+    {l:'high', t:'듣기 평가에서 원어민 속도의 영어 지문을 정확히 이해하며, 대화의 맥락과 화자의 의도를 파악하여 올바른 답을 선택함.'},
+    {l:'high', t:'다양한 영어 단어와 표현을 풍부하게 알고 있으며, 이를 대화나 글쓰기에서 적절하게 활용하는 어휘력이 탁월함.'},
+    {l:'high', t:'영어 읽기 시 발음, 억양, 강세를 정확하게 지키며 유창하게 읽고, 읽은 내용을 빠르게 이해하는 독해 능력이 우수함.'},
+    {l:'high', t:'영어 쓰기 활동에서 맞춤법과 문법에 맞는 영어 문장을 스스로 완성하며, 풍부한 어휘를 사용하여 창의적인 글을 작성함.'},
+    {l:'high', t:'파닉스 규칙을 완전히 습득하여 새로운 단어도 소리와 철자를 연결하여 자연스럽게 읽고 쓸 수 있는 능력을 갖춤.'},
+    {l:'high', t:'영어 수업에서 교사의 말을 영어로 이해하고 영어로 답하는 능력이 뛰어나며, 원어민 교사와의 자유로운 의사소통도 가능함.'},
+    {l:'high', t:'영어 노래, 챈트, 게임 활동에서 리더 역할을 맡아 친구들을 이끌며 활동에 활기를 더하고, 자연스럽게 영어 표현을 익힘.'},
+    {l:'high', t:'영어 스토리북을 혼자 읽고 내용을 파악하는 자립적인 읽기 능력을 갖추었으며, 책 내용에 대해 영어로 의견을 표현할 수 있음.'},
+    {l:'high', t:'역할극 및 인터뷰 활동에서 상황에 맞는 적절한 영어 표현을 골라 자연스럽고 유창하게 대화를 이끌어가는 능력이 탁월함.'},
+    {l:'high', t:'교과서 본문 내용을 완전히 이해하고 암기하여, 단원 마무리 활동에서 배운 표현을 확장하여 새로운 문장을 만드는 창의성이 돋보임.'},
+    {l:'high', t:'영어를 배우는 것에 대한 내적 동기가 강하여 수업 시간 외에도 영어 영상, 영어 책 등을 자발적으로 접하며 영어 실력을 스스로 향상시킴.'},
+    {l:'mid', t:'영어 노래와 챈트를 통해 핵심 표현을 익히며, 수업에서 배운 기본 문형을 상황에 맞게 활용할 수 있음.'},
+    {l:'mid', t:'파닉스 기초를 익혀 간단한 단어를 소리 내어 읽을 수 있으며, 친숙한 단어와 그림을 연결하는 활동을 성실히 수행함.'},
+    {l:'mid', t:'영어 듣기 활동에서 핵심 단어를 파악하고 대화의 전체적인 흐름을 대략적으로 이해함.'},
+    {l:'mid', t:'역할극 활동에 적극적으로 참여하며, 배운 표현을 활용하여 짧은 대화를 주고받는 활동을 즐겁게 수행함.'},
+    {l:'mid', t:'영어 단어 카드나 플래시카드를 활용하여 핵심 어휘를 꾸준히 암기하고, 짧은 문장 읽기 연습에 성실하게 참여함.'},
+    {l:'mid', t:'영어 쓰기 활동에서 주어진 틀에 맞추어 기본 단어나 짧은 문장을 정확하게 따라 쓸 수 있음.'},
+    {l:'low', t:'영어 소리와 문자의 연결이 아직 어렵지만, 영어 노래와 챈트를 통해 자주 접하며 귀에 익숙해지도록 노력하고 있음.'},
+    {l:'low', t:'영어 말하기 활동에서 소극적이나, 짝과 함께 하는 짧은 대화 연습에서 조금씩 자신감을 키워가고 있음.'},
+    {l:'low', t:'영어 단어 암기에 어려움을 느끼나, 그림 카드와 반복 듣기 활동을 통해 친숙한 단어부터 차근차근 익혀가고 있음.'}
+  ],
+  '체육': [
+    {l:'high', t:'다양한 신체 활동에서 기본 체력(근력, 지구력, 유연성 등)이 고르게 발달되어 있으며, 체육 시간에 항상 최선을 다하는 모습이 인상적임.'},
+    {l:'high', t:'구기 종목(축구, 농구, 배구 등)에서 기초 기능(드리블, 패스, 슈팅 등)이 능숙하며, 게임 상황에서 상황 판단과 전술 이해 능력이 뛰어남.'},
+    {l:'high', t:'육상 활동(달리기, 넓이뛰기, 높이뛰기 등)에서 기술적 능력이 탁월하며, 자신의 한계를 극복하기 위해 꾸준히 연습하는 자기 관리 능력이 있음.'},
+    {l:'high', t:'체조 및 표현 활동에서 신체 조절력과 균형 감각이 뛰어나며, 창의적인 동작 구성과 유연하고 안정적인 움직임으로 완성도 높은 표현을 함.'},
+    {l:'high', t:'게임이나 스포츠 활동에서 규칙을 스스로 지키며 페어플레이 정신을 발휘하고, 팀원들에게 긍정적인 피드백을 주며 협력함.'},
+    {l:'high', t:'수영, 줄넘기, 피구 등 다양한 종목에서 고른 실력을 보이며, 처음 배우는 종목도 빠른 습득력으로 금방 익혀내는 운동 능력이 탁월함.'},
+    {l:'high', t:'체육 수업 준비(복장, 용구 챙기기)를 완벽히 갖추고 준비 운동부터 정리 운동까지 성실히 임하며 안전한 수업 문화 형성에 기여함.'},
+    {l:'high', t:'신체 활동의 즐거움을 스스로 찾아 즐기며, 체육 수업 외에도 방과 후 자발적으로 체육 활동에 참여하는 활동적인 생활 습관을 지님.'},
+    {l:'high', t:'팀 스포츠에서 리더십을 발휘하여 팀 전략을 수립하고, 팀원들이 최대한 능력을 발휘할 수 있도록 동기를 부여하고 이끎.'},
+    {l:'high', t:'체육 이론(스포츠의 규칙, 체력 요소, 건강 관리 방법 등)을 잘 이해하고 있으며, 이론적 지식을 실제 스포츠 활동에 적극 적용함.'},
+    {l:'high', t:'스트레칭 및 유연성 운동을 매우 능숙하게 수행하며, 신체의 가동 범위가 넓어 체조나 리듬 표현 활동에서 두드러진 유연성을 발휘함.'},
+    {l:'high', t:'경기 중 패배하거나 어려운 상황에서도 감정을 조절하며 스포츠맨십을 발휘하고, 결과에 승복하며 상대방을 존중하는 성숙한 태도를 보임.'},
+    {l:'mid', t:'기초 체력과 기본 운동 기능을 꾸준히 키워가고 있으며, 체육 활동에 적극적이고 즐겁게 참여함.'},
+    {l:'mid', t:'구기 활동에서 기본 동작을 익혀 게임에 무리 없이 참여하며, 규칙을 지키고 공정하게 경기함.'},
+    {l:'mid', t:'팀 활동에서 자신의 역할을 파악하고 팀원들과 협력하며 게임에 적극적으로 참여함.'},
+    {l:'mid', t:'체육 복장과 준비물을 갖추고 안전 수칙을 잘 따르며, 준비 운동 및 정리 운동에 성실히 임함.'},
+    {l:'mid', t:'달리기, 줄넘기 등 기초 체력 운동에 꾸준히 참여하여 지구력과 체력을 점차 향상시키고 있음.'},
+    {l:'mid', t:'경기에서 이기고 지는 것을 자연스럽게 받아들이며, 승패와 관계없이 최선을 다하는 태도를 보임.'},
+    {l:'low', t:'신체 활동에 다소 소극적이지만, 친구들과 함께하는 게임 활동에는 조금씩 참여하며 흥미를 키워가고 있음.'},
+    {l:'low', t:'운동 기능이 아직 부족하지만 포기하지 않고 반복 연습에 참여하며 조금씩 실력을 키우고 있음.'},
+    {l:'low', t:'규칙 이해와 팀 협력에 어려움이 있으나, 간단한 규칙의 놀이 활동부터 시작하여 스포츠에 대한 친숙함을 높이고 있음.'}
+  ],
+  '도덕': [
+    {l:'high', t:'도덕적 가치와 규범의 의미를 깊이 이해하고, 일상생활에서 이를 적극적으로 실천하는 행동이 자연스럽게 몸에 배어 있음.'},
+    {l:'high', t:'자신의 감정을 잘 인식하고 조절하는 능력이 탁월하며, 타인의 감정에 공감하고 배려하는 높은 정서적 감수성을 지님.'},
+    {l:'high', t:'학교, 가정, 사회에서 지켜야 할 기본 예절과 도덕적 규범을 솔선수범하여 실천하며, 학급의 긍정적인 문화 형성에 기여함.'},
+    {l:'high', t:'환경 보호, 생명 존중 등 사회적 가치에 깊이 공감하며, 이를 자신의 생활에서 구체적으로 실천하는 윤리 의식이 탁월함.'},
+    {l:'high', t:'도덕적 딜레마 상황에서 다양한 관점을 고려하여 윤리적으로 판단하는 능력이 있으며, 자신의 판단 근거를 논리적으로 설명함.'},
+    {l:'high', t:'학급 및 공동체의 규칙과 약속을 성실히 지키며, 공정하고 평등한 태도로 친구들과 관계를 형성하는 사회적 책임감이 높음.'},
+    {l:'high', t:'자신의 잘못에 대해 솔직하게 인정하고 반성하는 용기 있는 모습을 보이며, 이를 통해 더 성숙한 인격을 키워나가고 있음.'},
+    {l:'high', t:'봉사와 나눔의 가치를 내면화하여, 어려운 친구나 이웃을 자발적으로 돕는 행동으로 아름다운 공동체 정신을 실천함.'},
+    {l:'high', t:'폭력이나 차별 없이 모든 사람을 동등하게 존중하는 인권 의식이 뛰어나며, 편견에 맞서 용기 있게 행동하는 도덕적 용기를 지님.'},
+    {l:'high', t:'우리나라의 전통 문화와 역사에 자부심을 가지며, 다른 나라의 문화도 존중하는 건강한 세계 시민 의식을 갖춤.'},
+    {l:'high', t:'도덕 교과서의 개념을 실제 생활과 연결하여 해석하는 능력이 뛰어나며, 도덕적 가치의 실천이 사회를 어떻게 변화시키는지 이해하고 있음.'},
+    {l:'high', t:'타인을 위해 양보하고 배려하는 행동이 자연스럽게 나타나며, 어떤 상황에서도 약자를 돕고 공정함을 추구하는 강한 도덕적 정체성을 지님.'},
+    {l:'mid', t:'기본적인 예절과 도덕적 규범을 이해하고 학교생활에서 이를 지키려고 꾸준히 노력함.'},
+    {l:'mid', t:'친구들과의 관계에서 갈등이 생길 때 대화로 해결하려고 노력하며, 서로 배려하는 자세를 갖추고 있음.'},
+    {l:'mid', t:'자신의 잘못을 알게 될 때 솔직하게 인정하고 사과하는 태도를 보이며, 관계 회복에 적극 임함.'},
+    {l:'mid', t:'환경 보호의 중요성을 인식하고 분리수거, 물 절약 등 일상 속에서 실천할 수 있는 행동을 꾸준히 실천함.'},
+    {l:'mid', t:'공동체의 규칙과 질서를 이해하고, 학교 규칙이나 공공장소에서 지켜야 할 예절을 비교적 잘 지킴.'},
+    {l:'mid', t:'도덕 수업에서 다양한 관점의 이야기를 집중하여 듣고, 자신의 경험과 연결 지어 생각을 이야기할 수 있음.'},
+    {l:'low', t:'규칙의 중요성을 알고 있지만 실천이 일관적이지 않을 때가 있어, 구체적 규칙부터 하나씩 실천해보는 지도를 받고 있음.'},
+    {l:'low', t:'타인을 배려하는 마음은 있으나 표현이 어색한 편으로, 다양한 상황 역할극을 통해 배려 표현 방법을 연습하고 있음.'},
+    {l:'low', t:'갈등 상황에서 감정 조절이 어려울 때가 있어, 차분히 대화로 해결하는 방법을 익히기 위한 개인 지도를 꾸준히 받고 있음.'},
+    {l:'mid', t:'음악 시간에 꾸준히 참여하며 배운 노래와 연주 방법을 반복 연습하여 정확도를 높여가고 있음.'},
+    {l:'mid', t:'악기 연주 시 기본적인 자세와 주법을 익혀 간단한 악곡을 무리 없이 연주할 수 있음.'},
+    {l:'mid', t:'음악 감상 시간에 집중하여 곡의 전체적인 분위기와 특징을 바르게 파악하고 소감을 표현함.'},
+    {l:'mid', t:'합창 활동에서 자신의 파트를 익혀 음정과 박자에 맞추어 참여하며, 앙상블에서 맡은 역할을 성실히 수행함.'},
+    {l:'mid', t:'국악 악기(장구, 단소 등)를 배우는 데 관심을 갖고 기초 주법을 익혀 간단한 장단을 칠 수 있음.'},
+    {l:'mid', t:'음악 이론의 기초(4분음표, 2분음표 등)를 이해하고 악보를 보며 간단한 리듬을 읽어낼 수 있음.'},
+    {l:'low', t:'노래 부르기에 다소 소극적이지만, 음악 시간에 자리를 지키며 친구들과 함께 참여하려는 의지를 보임.'},
+    {l:'low', t:'악기 연주 시 주법이 아직 서툴지만 꾸준히 연습하며 조금씩 능숙해지고 있는 노력이 보임.'},
+    {l:'low', t:'음악 이론 개념이 다소 어렵게 느껴지나, 교사의 반복 설명과 개별 지도를 통해 기초 개념을 다지고 있음.'},
+    {l:'high', t:'글에 나타난 인물의 마음이나 생각에 깊이 공감하고, 자신의 경험과 비교하여 느낀 점을 논리적이고 창의적으로 서술함.'},
+    {l:'high', t:'시나 소설 등 문학 작품을 읽고 주제와 분위기를 파악하는 능력이 뛰어나며, 작품 속 인물의 특징을 입체적으로 분석하여 표현함.'},
+    {l:'high', t:'논설문이나 설명문을 읽고 글의 짜임과 주장하는 바의 타당성을 정확히 판단하며, 자신의 의견을 타당한 근거를 들어 설득력 있게 글로 씀.'},
+    {l:'high', t:'일상 속 다양한 주제에 관해 글을 쓸 때 짜임새 있는 구조로 문단을 구성하며, 어휘력이 풍부하고 문장 간의 연결이 매우 자연스러움.'},
+    {l:'high', t:'독서 습관이 훌륭하여 읽은 글의 내용을 깊이 이해하고 질문을 던지며, 글쓴이의 의도를 파악하여 적극적으로 비판적 독서를 실천함.'},
+    {l:'high', t:'회의나 모둠 토의에서 토의 절차를 잘 준수하고, 모둠원들의 의견을 조율하며 합리적인 해결 방안을 제시하는 능력이 돋보임.'},
+    {l:'high', t:'비유적 표현의 특성과 효과를 잘 알고 이를 활용하여 자신의 생각이나 개성을 독창적이고 아름다운 글로 잘 표현함.'},
+    {l:'high', t:'다양한 매체 자료(도표, 영상 등)에 나타난 정보를 사실과 의견으로 정확히 구분하고, 매체의 특성을 살려 효과적으로 발표함.'},
+    {l:'high', t:'글의 전개 방식과 문맥을 파악하며 읽는 속도와 태도가 우수하고, 모르는 어휘를 문맥 속에서 스스로 유추해내는 능력이 탁월함.'},
+    {l:'mid', t:'다른 사람의 이야기를 끝까지 집중하여 경청하며, 일상적인 대화에서 자신의 생각과 대화 주제를 알맞게 전달할 수 있음.'},
+    {l:'mid', t:'글을 읽고 주요 사건과 줄거리를 파악하며, 등장인물의 행동에 대한 자신의 생각을 단문 형태로 이야기할 수 있음.'},
+    {l:'mid', t:'설명하는 글을 읽고 설명하려는 대상과 그 특징을 설명문 내용 속에서 찾아내어 바르게 요약함.'},
+    {l:'mid', t:'일상에서 겪은 일을 바탕으로 시간 순서에 따라 차근차근 글을 쓰며, 문장의 호응 관계를 지켜 의미가 통하게 기술함.'},
+    {l:'mid', t:'제안하는 글이나 주장하는 글에서 자신의 의견과 그 의견을 뒷받침하는 기본적인 근거를 한두 가지 제시하며 씀.'},
+    {l:'mid', t:'학급 회의나 모둠 활동 시 적극적으로 발언하며, 친구들의 의견을 경청하고 의사결정 과정에 원만히 참여함.'},
+    {l:'mid', t:'시나 노래 등 간단한 문학 작품을 감상한 후, 자신이 인상 깊었던 문구나 장면을 고르고 그 이유를 솔직하게 표현함.'},
+    {l:'mid', t:'일상적인 어휘를 적절히 활용하여 문장을 구성할 수 있으며, 맞춤법과 문장 부호의 쓰임을 의식하며 글을 쓰고자 노력함.'},
+    {l:'mid', t:'도서실을 자주 이용하여 흥미 있는 주제의 책을 자발적으로 선택해 읽으며, 독서 후 기억에 남는 내용을 정리함.'},
+    {l:'mid', t:'사실과 의견을 구분하는 기본적인 기준을 이해하고 있으며, 제시된 글 속에서 사실적인 문장을 바르게 찾아낼 수 있음.'},
+    {l:'low', t:'상대방의 말을 끝까지 집중해서 듣는 습관을 기르고 있으며, 대화할 때 주제에서 벗어나지 않고 말하려는 노력이 필요함.'},
+    {l:'low', t:'글을 읽고 중심 내용을 파악하는 데 다소 어려움이 있으나, 교사의 안내와 단서 질문을 통해 핵심 줄거리를 찾아내려 노력함.'},
+    {l:'low', t:'자신의 생각을 조리 있게 문장으로 표현하는 것이 다소 서툴지만, 일기 쓰기나 짧은 글짓기 연습을 통해 문장 구성력을 보완하고 있음.'},
+    {l:'low', t:'읽기 속도가 다소 느린 편으로 단어와 어절을 소리 내어 읽으며 문맥을 이해하려는 노력을 꾸준히 하고 있음.'},
+    {l:'low', t:'주장하는 글을 쓸 때 의견에 알맞은 객관적인 근거를 마련하는 것이 부족하지만, 안내판이나 예시 글을 참고해 작성하려 노력함.'},
+    {l:'low', t:'모둠 토의 활동에서 자신의 생각을 자신 있게 표현하는 태도를 키우는 중이며, 친구들의 대화 흐름을 따라가려고 애씀.'},
+    {l:'low', t:'문학 작품의 흐름이나 인물의 성격을 파악하는 감상 능력을 기르기 위해 다양한 쉬운 독서 활동을 병행하고 있음.'},
+    {l:'low', t:'어휘력이 제한적이어서 글을 쓸 때 표현의 반복이 잦으나, 국어사전을 활용해 새로운 낱말을 익히며 표현력을 넓히고 있음.'},
+    {l:'low', t:'문장 부호의 역할과 사용 위치가 서툴러 문장이 길어지는 경향이 있어, 짧은 문장 단위로 끊어 쓰는 연습을 하고 있음.'},
+    {l:'low', t:'발표할 때 말의 빠르기와 목소리 크기가 불안정하여, 친구들 앞에서 차분하게 생각을 발표하는 연습을 지속해서 실천 중임.'}
+  ]
+};
+
+/* ════════════════════════════════════════
+   TAB SWITCHING
+════════════════════════════════════════ */
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ════════════════════════════════════════
+   ROADMAP STEP TOGGLE / DONE / CHECKS
+════════════════════════════════════════ */
+function toggleStep(n) {
+  const card = document.getElementById('card-'+n);
+  if (card) card.classList.toggle('open');
+}
+function markDone(n) {
+  const dot = document.getElementById('dot-'+n);
+  const stamp = document.getElementById('stamp-'+n);
+  const btn = document.getElementById('done-btn-'+n);
+  const isDone = dot.classList.toggle('done');
+  if (isDone) {
+    const now = new Date().toLocaleString('ko-KR');
+    localStorage.setItem('step_done_'+n, '1');
+    localStorage.setItem('step_done_ts_'+n, now);
+    if (stamp) stamp.textContent = '✅ '+now+' 완료';
+    if (btn) btn.textContent = '↺ 완료 취소';
+  } else {
+    localStorage.removeItem('step_done_'+n);
+    localStorage.removeItem('step_done_ts_'+n);
+    if (stamp) stamp.textContent = '';
+    if (btn) btn.textContent = '✔ '+n+'단계 완료';
+  }
+}
+function saveCheck(input) {
+  if (input.checked) {
+    localStorage.setItem('chk_'+input.id, '1');
+  } else {
+    localStorage.removeItem('chk_'+input.id);
+  }
+}
+function initRoadmap() {
+  document.querySelectorAll('.tl-check-row input[type="checkbox"]').forEach(cb => {
+    if (localStorage.getItem('chk_'+cb.id) === '1') cb.checked = true;
+  });
+  for (let n = 1; n <= 5; n++) {
+    if (localStorage.getItem('step_done_'+n) === '1') {
+      const dot = document.getElementById('dot-'+n);
+      const stamp = document.getElementById('stamp-'+n);
+      const btn = document.getElementById('done-btn-'+n);
+      const ts = localStorage.getItem('step_done_ts_'+n) || '';
+      if (dot) dot.classList.add('done');
+      if (stamp) stamp.textContent = ts ? '✅ '+ts+' 완료' : '';
+      if (btn) btn.textContent = '↺ 완료 취소';
+    }
+  }
+  const firstCard = document.getElementById('card-1');
+  if (firstCard) firstCard.classList.add('open');
+}
+
+let curCat = '국어';
+function setCat(cat) {
+  curCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.toggle('active', b.textContent.trim().includes(cat)));
+  renderPhrases();
+}
+function renderPhrases() {
+  const list = document.getElementById('phrase-list');
+  const lvlLabel = {high:'우수', mid:'보통', low:'노력'};
+  const lvlClass = {high:'lvl-high', mid:'lvl-mid', low:'lvl-low'};
+  list.innerHTML = (PHRASES[curCat]||[]).map((p,i) => `
+    <div class="phrase-item" onclick="addPhrase(${i})">
+      <div class="phrase-text">${p.t}</div>
+      <div class="phrase-meta">
+        <span class="badge ${lvlClass[p.l]}">${lvlLabel[p.l]}</span>
+        <span class="phrase-add">+</span>
+      </div>
+    </div>`).join('');
+}
+function addPhrase(i) {
+  const p = PHRASES[curCat][i];
+  const ta = document.getElementById('output-area');
+  if (ta.value && !ta.value.endsWith('\n')) ta.value += ' ';
+  ta.value += p.t;
+  updateBytes();
+  toast('✅ 문구가 조합창에 추가되었습니다.');
+}
+function updateBytes() {
+  const text = document.getElementById('output-area').value;
+  let b = 0;
+  for (let i=0;i<text.length;i++) b += text.charCodeAt(i) > 127 ? 2 : 1;
+  const el = document.getElementById('byte-val');
+  el.textContent = b.toLocaleString()+' bytes';
+  el.className = 'byte-val' + (b > 1500 ? ' over' : b > 1200 ? ' warn' : '');
+}
+function copyOutput() {
+  const t = document.getElementById('output-area').value;
+  if (!t.trim()) { toast('⚠️ 조합창이 비어있습니다.'); return; }
+  navigator.clipboard.writeText(t).then(() => toast('📋 복사되었습니다! 나이스에 붙여넣기 하세요.'));
+}
+function clearOutput() { document.getElementById('output-area').value = ''; updateBytes(); }
+function addNL() { document.getElementById('output-area').value += '\n'; updateBytes(); }
+
+/* ════════════════════════════════════════
+   CHECKLIST DATA
+════════════════════════════════════════ */
+const CL_DATA = [
+  { id:'g-att', icon:'📅', title:'출결 관련 점검', items:[
+    {id:'a1', t:'수업일수 대비 출결 일수 합계 오류 없음', d:'결석+지각+조퇴+결과 합이 학사일정과 일치하는지 확인', p:'hi'},
+    {id:'a2', t:'결석·지각·조퇴·결과의 질병/무단/기타 구분 정확히 입력', d:'진단서·확인서 등 증빙서류 기반으로 구분 처리', p:'hi'},
+    {id:'a3', t:'인정결석·지각·조퇴·결과 처리 근거 서류 구비', d:'현장학습 신청서, 병원 진단서 등 서류 확인', p:'hi'},
+    {id:'a4', t:'연속 3일 이상 결석 학생 특기사항 입력 완료', d:'장기결석 사유 및 처리 내용 기재 여부', p:'md'},
+    {id:'a5', t:'나이스 출결 담임 마감 처리 완료', d:'담임 마감 후에는 교무 담당 요청 없이 수정 불가', p:'hi'},
+    {id:'a6', t:'교무부장 출결 검토 및 최종 마감 확인', d:'교무부장이 출결 이상 여부 최종 승인', p:'md'},
+  ]},
+  { id:'g-bas', icon:'📋', title:'학적 및 기본사항 점검', items:[
+    {id:'b1', t:'학생 인적사항(성명·주민번호·성별) 오류 없음', d:'실제 주민등록상 정보와 일치 여부 확인', p:'hi'},
+    {id:'b2', t:'학년·반·번호·담임교사 정보 정확함', d:'나이스 기본사항에서 확인', p:'md'},
+    {id:'b3', t:'수상경력 입력 대상 학생 기재 완료', d:'학교장 주최·주관 대회 수상만 입력 가능', p:'md'},
+    {id:'b4', t:'전입·전출 학생 처리 완료', d:'전입 이전 학교 기록 이관 및 전출 처리 완료', p:'hi'},
+    {id:'b5', t:'보호자 정보(이름, 관계) 정확성 확인', d:'가정환경조사서 원본과 비교 확인', p:'lo'},
+  ]},
+  { id:'g-sub', icon:'📚', title:'교과학습발달상황 점검', items:[
+    {id:'s1', t:'전 교과 성취도(수/우/미/양/가) 입력 완료', d:'3~6학년 해당. 1~2학년은 별도 기준 적용', p:'hi'},
+    {id:'s2', t:'전 학생 교과별 세부능력 및 특기사항 입력 완료', d:'빈 학생이 없는지 전 교과 목록 스크롤하여 확인', p:'hi'},
+    {id:'s3', t:'세부능력 특기사항에 학생 이름 기재하지 않음', d:'나이스는 항목별로 특정 학생을 자동 연결하므로 이름 기재 금지', p:'hi'},
+    {id:'s4', t:'학부모에게 공개된 평가계획과 입력 결과 일치 확인', d:'평가 영역·반영 비율이 달라진 경우 수정 또는 학교장 결재 필요', p:'md'},
+    {id:'s5', t:'예체능(음악·미술·체육) 성취도 및 특기사항 입력 완료', d:'예체능은 성취도가 수·우·미 3단계로 구분', p:'md'},
+    {id:'s6', t:'영어(3학년 이상) 특기사항 입력 완료', d:'영어 교과 담당 선생님 입력 여부 확인 필요', p:'md'},
+    {id:'s7', t:'모든 학생에게 동일한 문구 사용하지 않음', d:'개인 맞춤형 관찰 내용으로 작성 여부 점검', p:'md'},
+  ]},
+  { id:'g-ext', icon:'🎭', title:'창의적 체험활동 점검', items:[
+    {id:'e1', t:'자율활동 시수 및 특기사항 전 학생 입력 완료', d:'학교 교육과정 운영계획상의 시수와 일치 여부 확인', p:'hi'},
+    {id:'e2', t:'동아리활동 시수 및 특기사항 입력 완료', d:'자율동아리 포함 여부 확인', p:'hi'},
+    {id:'e3', t:'봉사활동 실적 및 시수 입력 완료', d:'인정 봉사시간 기준 충족 여부 확인', p:'md'},
+    {id:'e4', t:'진로활동 시수 및 특기사항 입력 완료', d:'진로체험·상담 활동 내용 기반 작성', p:'md'},
+    {id:'e5', t:'창체 특기사항에 사설기관명·종교명 미포함 확인', d:'학원명, 교습소명, 특정 종교 언급 금지', p:'hi'},
+    {id:'e6', t:'창체 영역별 시수 합계가 학교 교육과정 시수와 일치', d:'교육과정 운영표와 대조 필수', p:'md'},
+  ]}
+];
+
+const priCls = {hi:'pri-hi', md:'pri-md', lo:'pri-lo'};
+const priLbl = {hi:'필수', md:'중요', lo:'일반'};
+
+function renderChecklist() {
+  const con = document.getElementById('cl-container');
+  con.innerHTML = '';
+  CL_DATA.forEach(g => {
+    const cnt = g.items.filter(it => localStorage.getItem('cl_'+it.id)==='1').length;
+    const div = document.createElement('div');
+    div.className = 'cl-group';
+    div.id = g.id;
+    div.innerHTML = `
+      <div class="cl-group-head open" onclick="toggleGroup('${g.id}')">
+        <span class="cl-g-icon">${g.icon}</span>
+        <span class="cl-g-title">${g.title}</span>
+        <span class="cl-g-badge${cnt===g.items.length?' done-all':''}" id="badge-${g.id}">${cnt}/${g.items.length}</span>
+        <svg class="cl-g-arrow" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 10.94L2.47 5.41l.94-.94L8 9.06l4.59-4.59.94.94z"/></svg>
+      </div>
+      <div class="cl-items open" id="items-${g.id}">
+        ${g.items.map(it => {
+          const ck = localStorage.getItem('cl_'+it.id)==='1';
+          const ts = localStorage.getItem('cl_ts_'+it.id)||'';
+          return `<div class="cl-item${ck?' done':''}" id="cli-${it.id}" onclick="toggleItem('${it.id}')">
+            <input type="checkbox" id="cb-${it.id}"${ck?' checked':''} onclick="event.stopPropagation();toggleItem('${it.id}')">
+            <div class="cl-item-body">
+              <div class="cl-item-title">${it.t}</div>
+              <div class="cl-item-desc">${it.d}</div>
+              <div class="cl-item-stamp${ts?' show':''}" id="ts-${it.id}">✅ ${ts?ts+' 완료':''}</div>
+            </div>
+            <span class="cl-pri ${priCls[it.p]}">${priLbl[it.p]}</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+    con.appendChild(div);
+  });
+  updateProgress();
+}
+
+function toggleItem(id) {
+  const cb   = document.getElementById('cb-'+id);
+  const row  = document.getElementById('cli-'+id);
+  const tsEl = document.getElementById('ts-'+id);
+  const nv   = !cb.checked;
+  cb.checked = nv;
+  row.classList.toggle('done', nv);
+  if (nv) {
+    const now = new Date().toLocaleString('ko-KR');
+    localStorage.setItem('cl_'+id,'1');
+    localStorage.setItem('cl_ts_'+id, now);
+    tsEl.innerHTML = '✅ '+now+' 완료';
+    tsEl.classList.add('show');
+  } else {
+    localStorage.removeItem('cl_'+id);
+    localStorage.removeItem('cl_ts_'+id);
+    tsEl.classList.remove('show');
+  }
+  updateProgress();
+  updateGroupBadge(id);
+}
+
+function updateGroupBadge(itemId) {
+  CL_DATA.forEach(g => {
+    if (!g.items.some(it=>it.id===itemId)) return;
+    const cnt = g.items.filter(it=>localStorage.getItem('cl_'+it.id)==='1').length;
+    const bdg = document.getElementById('badge-'+g.id);
+    if (bdg) {
+      bdg.textContent = cnt+'/'+g.items.length;
+      bdg.className = 'cl-g-badge'+(cnt===g.items.length?' done-all':'');
+    }
+  });
+}
+
+function updateProgress() {
+  let tot=0, ck=0;
+  CL_DATA.forEach(g=>g.items.forEach(it=>{tot++;if(localStorage.getItem('cl_'+it.id)==='1')ck++;}));
+  const pct = tot ? Math.round(ck/tot*100) : 0;
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-count').textContent = ck+' / '+tot+' 항목 완료';
+  const msgs = ['점검을 시작해보세요! 💪','시작이 좋아요! 계속 진행하세요 👍','절반을 넘었어요! 조금만 더! 🔥','거의 다 됐어요! 마지막 점검 중! ⚡','🎉 모든 항목 점검 완료! 수고 많으셨습니다!'];
+  const i = pct===100?4:pct>=75?3:pct>=50?2:pct>=20?1:0;
+  document.getElementById('prog-title').textContent = msgs[i];
+}
+
+function toggleGroup(id) {
+  const items = document.getElementById('items-'+id);
+  const head  = document.querySelector(`#${id} .cl-group-head`);
+  const open  = items.classList.toggle('open');
+  head.classList.toggle('open', open);
+}
+function expandAll()  { CL_DATA.forEach(g=>{ document.getElementById('items-'+g.id).classList.add('open'); document.querySelector('#'+g.id+' .cl-group-head').classList.add('open'); }); }
+function collapseAll(){ CL_DATA.forEach(g=>{ document.getElementById('items-'+g.id).classList.remove('open'); document.querySelector('#'+g.id+' .cl-group-head').classList.remove('open'); }); }
+function resetAll() {
+  if (!confirm('모든 점검 항목이 초기화됩니다. 계속하시겠습니까?')) return;
+  CL_DATA.forEach(g=>g.items.forEach(it=>{ localStorage.removeItem('cl_'+it.id); localStorage.removeItem('cl_ts_'+it.id); }));
+  renderChecklist();
+  toast('🔄 점검표가 초기화되었습니다.');
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initRoadmap();
+  renderPhrases();
+  renderChecklist();
+});
+</script>
+</body>
+</html>
